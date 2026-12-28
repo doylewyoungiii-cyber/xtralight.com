@@ -1,7 +1,7 @@
 # XtraLight website
 
 Starter code for the new site: a home page, a filterable product list, a file library, an engineering
-and testing page, a hazardous location comparison page, and product pages for Opti-Bay, the Round High Bay
+and testing page, application pages, a hazardous location comparison page, and product pages for Opti-Bay, the Round High Bay
 Hazardous Location, Viento Flood Large and the VIGOR Vandal Resistant Troffer.
 Plain HTML, CSS and JavaScript, with no build step and nothing to install.
 
@@ -21,6 +21,11 @@ Then go to http://localhost:8000.
 | `products/opti-bay.html` | Opti-Bay product page |
 | `resources.html` | File library: spec sheets, IES, Revit and installation instructions |
 | `engineering.html` | Lab, accredited methods, IES sources, plant and engineering support |
+| `applications/index.html` | Links to each application |
+| `applications/vigor-correctional.html` | Corrections: VIGOR family by security level, and preliminary VCT data |
+| `applications/food-processing.html` | Food processing: luminaires, ingress ratings and plant areas |
+| `applications/data-centers.html` | Data centers: luminaires, light levels and controls |
+| `applications/xtra-med.html` | Xtra-Med Clean Room Light, preliminary data |
 | `products/index.html` | All products, with filters |
 | `products/hazardous-location.html` | Compares the five Class I, Division 2 luminaires |
 | `products/round-high-bay-hazardous-location.html` | Round High Bay Hazardous Location product page |
@@ -33,6 +38,13 @@ Then go to http://localhost:8000.
 | `js/opti-bay.js`, `js/round-high-bay-hl.js`, `js/viento-flood-large.js`, `js/vigor-troffer.js` | Data and catalog number builder for each product |
 | `js/home.js` | Search box. Opens a product page or the product list |
 | `images/` | Logo and photos |
+
+## Series logos
+
+Each product series has one logo file in `images/series/`, such as `vigor.svg` and `xtra-med.svg`.
+To update a logo, replace that file and keep its name. Every page picks up the change. The CSS sets
+the height, so the new logo can be a different width. The two files there now are placeholders taken
+from draft spec sheets.
 
 ## Not built yet
 
@@ -57,6 +69,17 @@ Then go to http://localhost:8000.
 - Confirm that the VFT IES files apply to VVRT. The names differ, and there are no files for the 1x4 or the flat lens.
 - Check BAA and BABA status across the catalog. On several products the current site's category and page text disagree. The list uses the page text only.
 - Review `js/product-data.js`. It was read from the current product pages. The four custom projects and the kits for other makers' decorative outdoor fixtures are left out.
+- Do not publish the VIGOR Correctional and Xtra-Med pages until those products are released. Their data comes from spec sheets marked preliminary (Rev. 102026).
+- Confirm whether the VCT is rated for wet locations. Earlier drafts say so and the latest does not. The page shows `[CONFIRM RATING]`.
+- Confirm VVCF ratings and supply its spec sheet. None was found.
+- Correct the draft corrections page if it is reused. It says IK10 applies across the VIGOR family, but the VVRT has it only with the flat lens. It also calls ATAL a third party, but About Us calls it the in-house lab.
+- Give the Xtra-Med clean room class under ISO 14644-1. The draft sheet cites Federal Standard 209E, which was canceled in 2001, and marks ISO and NSF as pending.
+- Fix the color temperature mismatch on the VCT and CRLM drafts. The data table says 4500K and the ordering guide says 5000K.
+- Supply IES files for VCT, CRLM and VVRW. None are available.
+- Confirm the NSF standard and zone for each food processing luminaire.
+- Check the data center light levels and the three-level control scheme against the current ANSI/TIA-942. They come from trade articles, not the standard.
+- Have sales review the suggested spaces on all four application pages. The corrections ones follow the October 2026 draft page. The rest are drafts.
+- Link the home page's Applications menu item to `applications/index.html`, once its new design is chosen.
 - Fix two dead links on the current site: `2017/06/Adjustable-Cable-Hanger.pdf` (three Vapor Tight High Bay pages) and `2018/05/VNT-HouseSideShield.pdf` (Viento Area Wildlife). The library leaves them out.
 - Check the High Ambient Strip IES files. On the current page the link named HAS8-6000L opens a file named HAS8-10000L.
 - Review `js/file-data.js`. It was read from the current product pages, and the files still load from the current site.

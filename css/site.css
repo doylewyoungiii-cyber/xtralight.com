@@ -216,3 +216,21 @@ a:hover { color: var(--black); }
   .stack-table tr { display: block; padding-block: 12px; border-bottom: 1px solid var(--gray-light); }
   .stack-table tbody th, .stack-table tbody td { display: block; padding: 2px 0; border: 0; white-space: normal !important; }
 }
+
+/* Application pages */
+.nowrap { white-space: nowrap; }
+.series-logo { height: 52px; width: auto; margin-bottom: 20px; }
+.market-photo { width: 100%; height: auto; }
+.status { border-left: 6px solid var(--blue); padding-left: 16px; margin-top: 20px; font-weight: 600; max-width: 62ch; }
+.market-list { margin-top: 28px; }
+.market { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px 48px; padding-block: 32px; border-top: 2px solid var(--black); }
+.market p { margin-top: 12px; }
+.page-intro.columns { max-width: none; }
+.spec-table th, .spec-table td { white-space: normal; vertical-align: top; }
+.spec-table .text-link { display: inline-block; min-height: 0; padding-block: 2px; line-height: 1.4; }
+@media (max-width: 700px) {
+  .spec-table thead { display: block; width: 1px; height: 1px; overflow: hidden; }
+  .spec-table tbody td { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
+  .spec-table td::before { content: attr(data-label); color: var(--gray-dark); }
+}
+.market .text-link { display: inline-block; margin-top: 12px; }

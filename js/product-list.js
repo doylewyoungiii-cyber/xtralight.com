@@ -18,7 +18,7 @@
     wet: (p) => has(p, 'Wet'),
     ip66: (p) => p.ratings.some((rating) => /^IP6[6-9]/.test(rating)),
     ik10: (p) => has(p, 'IK10'),
-    nsf: (p) => has(p, 'NSF'),
+    nsf: (p) => has(p, 'NSF Listed'),
     wildlife: (p) => has(p, 'Wildlife'),
     highVoltage: (p) => Boolean(p.voltage && p.voltage.includes('347-480V')),
     hot: (p) => Boolean(p.ambient && p.ambient[1] >= 50),
@@ -59,9 +59,9 @@
     head.append(link(product.name, product.page), element('span', [product.code, product.type].filter(Boolean).join(', '), 'caption'));
 
     const cells = [
-      ['Output', product.lumens ? product.lumens.map(format).join(' to ') + ' lm' : NOT_STATED],
+      ['Output', product.lumens ? product.lumens.map(format).join(' to ') + ' lm' : product.outputNote || NOT_STATED],
       ['Voltage', product.voltage ? product.voltage.join(', ').replaceAll('-', '\u2011') : NOT_STATED],
-      ['Ambient', product.ambient ? product.ambient.map(temperature).join(' to ') : NOT_STATED],
+      ['Ambient', product.ambient ? product.ambient.map(temperature).join(' to ') + (product.ambientNote ? '. ' + product.ambientNote : '') : NOT_STATED],
       ['Ratings', product.ratings.join(', ') || NOT_STATED],
       ['Buy American', [product.baa && 'BAA', product.baba && 'BABA'].filter(Boolean).join(', ') || NOT_STATED]
     ].map(([label, value]) => {
@@ -106,8 +106,10 @@
   const types = [...new Set(PRODUCTS.map((product) => product.type))].sort();
   byId('type').append(...types.map((type) => new Option(type, type)));
 
-  // The home page search opens this page with ?q=.
-  byId('q').value = new URLSearchParams(window.location.search).get('q') || '';
+  // The home page opens this page with ?q= from its search, or ?type= from its product types.
+  const asked = new URLSearchParams(window.location.search);
+  byId('q').value = asked.get('q') || '';
+  if (types.includes(asked.get('type'))) byId('type').value = asked.get('type');
 
   form.addEventListener('input', update);
   form.addEventListener('submit', (event) => event.preventDefault());

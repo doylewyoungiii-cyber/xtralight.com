@@ -4,7 +4,7 @@
 .home main h2 { font-size: clamp(32px, 4.2vw, 64px); }
 
 /* Opening: the hangar lights up and the photo grows to fill the screen.
-   js/home.js sets --view (visible height), --copy (height of the headline block),
+   js/home-page.js sets --view (visible height), --copy (height of the headline block),
    --grow (0 to 1) and --lit (how far the light has spread, in percent). */
 .film { height: 260vh; }
 .stage { --view: 100vh; --copy: 260px; --grow: 0; --lit: 50; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #fff; }

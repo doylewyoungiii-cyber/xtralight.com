@@ -40,7 +40,7 @@
       <section class="page-section columns">
         <div>
           <h2>Specifications</h2>
-          <p class="intro">See the spec sheet for options and dimensions.</p>
+          <p class="intro">See the spec sheet for dimensions.</p>
         </div>
         <dl class="specs">
           <div><dt>Series</dt><dd>BCK</dd></div>
@@ -52,6 +52,47 @@
           <div><dt>BAA</dt><dd>[CONFIRM BAA STATUS]</dd></div>
           <div><dt>BABA</dt><dd>[CONFIRM BABA STATUS]</dd></div>
         </dl>
+      </section>
+
+      <section class="page-section">
+        <form class="configurator" id="configurator" data-series="BCK" data-limits="[]" autocomplete="off">
+          <h2>Build a catalog number</h2>
+          <fieldset name="size" data-joiner="-">
+            <legend>Size</legend>
+            <div class="choices">
+              <label><input type="radio" name="size" value="4" checked><span>4 ft</span></label>
+              <label><input type="radio" name="size" value="8"><span>8 ft</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="lamps" data-joiner="-">
+            <legend>Lamps</legend>
+            <div class="choices">
+              <label><input type="radio" name="lamps" value="01"><span>1 T8 lamp</span></label>
+              <label><input type="radio" name="lamps" value="02" checked><span>2 T8 lamps</span></label>
+              <label><input type="radio" name="lamps" value="04"><span>4 T8 lamps</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="lamp-holders" data-joiner="-">
+            <legend>Lamp holders</legend>
+            <div class="choices">
+              <label><input type="radio" name="lamp-holders" value="SH" checked><span>Shunted</span></label>
+              <label><input type="radio" name="lamp-holders" value="US"><span>Unshunted</span></label>
+              <label><input type="radio" name="lamp-holders" value="NO"><span>In a pre-wired assembly, sold separately</span></label>
+            </div>
+          </fieldset>
+          <div class="catalog">
+            <p class="caption">Catalog number</p>
+            <output id="catalog-number"></output>
+          </div>
+          <div class="button-row">
+            <button class="button" type="submit">Add to project schedule</button>
+            <a class="button button-outline" href="#rep">Contact your rep</a>
+          </div>
+          <div class="schedule" id="schedule" aria-live="polite" hidden>
+            <h3>Project schedule</h3>
+            <ul id="schedule-list"></ul>
+          </div>
+        </form>
       </section>
 
       <section class="page-section">
@@ -122,5 +163,7 @@
       </nav>
     </div>
   </footer>
+  <script src="../js/product.js"></script>
+  <script src="../js/product-page.js"></script>
 </body>
 </html>

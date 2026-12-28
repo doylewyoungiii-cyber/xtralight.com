@@ -43,7 +43,7 @@ Then go to http://localhost:8000.
 | `js/opti-bay.js`, `js/round-high-bay-hl.js`, `js/viento-flood-large.js`, `js/vigor-troffer.js` | Data and catalog number builder for each product |
 | `js/product-page.js` | Catalog number builder and light distribution plot for the 58 data-built pages |
 | `js/light-data/` | Light distribution values, one file per product, made from the published IES files |
-| `css/home.css`, `js/home.js`, `images/home/` | Home page only: the hangar opening, photo reveals and search box |
+| `css/home.css`, `js/home-page.js`, `images/home/` | Home page only: the hangar opening, photo reveals and search box |
 | `images/` | Logo and photos. Product photos are in `images/products/`, named to match the page |
 
 ## Series logos

@@ -40,7 +40,7 @@
       <section class="page-section columns">
         <div>
           <h2>Specifications</h2>
-          <p class="intro">See the spec sheet for options and dimensions.</p>
+          <p class="intro">See the spec sheet for dimensions.</p>
         </div>
         <dl class="specs">
           <div><dt>Series</dt><dd>RTK</dd></div>
@@ -52,6 +52,68 @@
           <div><dt>BAA</dt><dd>[CONFIRM BAA STATUS]</dd></div>
           <div><dt>BABA</dt><dd>[CONFIRM BABA STATUS]</dd></div>
         </dl>
+      </section>
+
+      <section class="page-section">
+        <form class="configurator" id="configurator" data-series="RTK" data-limits="[[&quot;size&quot;,[&quot;2&quot;],&quot;lamp-type&quot;,[&quot;32&quot;,&quot;54&quot;]],[&quot;size&quot;,[&quot;4&quot;],&quot;lamp-type&quot;,[&quot;17&quot;,&quot;24&quot;]]]" autocomplete="off">
+          <h2>Build a catalog number</h2>
+          <fieldset name="size" data-joiner="">
+            <legend>Size</legend>
+            <div class="choices">
+              <label><input type="radio" name="size" value="2" checked><span>2 ft</span></label>
+              <label><input type="radio" name="size" value="4"><span>4 ft</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="lamps" data-joiner="">
+            <legend>Lamps</legend>
+            <div class="choices">
+              <label><input type="radio" name="lamps" value="02" checked><span>2 lamps</span></label>
+              <label><input type="radio" name="lamps" value="03"><span>3 lamps</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="lamp-type" data-joiner="">
+            <legend>Lamp type</legend>
+            <div class="choices">
+              <label><input type="radio" name="lamp-type" value="17" checked><span>F17 T8</span></label>
+              <label><input type="radio" name="lamp-type" value="24"><span>F24 T5HO</span></label>
+              <label><input type="radio" name="lamp-type" value="32"><span>F32 T8</span></label>
+              <label><input type="radio" name="lamp-type" value="54"><span>F54 T5HO</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="reflector" data-joiner="">
+            <legend>Reflector</legend>
+            <div class="choices">
+              <label><input type="radio" name="reflector" value="M" checked><span>Enhanced aluminum, 95%</span></label>
+              <label><input type="radio" name="reflector" value="W"><span>White aluminum, 91%</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="optics" data-joiner="">
+            <legend>Optics</legend>
+            <div class="choices">
+              <label><input type="radio" name="optics" value="A" checked><span>Profile A</span></label>
+              <label><input type="radio" name="optics" value="E"><span>Profile E</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="options" data-joiner="">
+            <legend>Options</legend>
+            <div class="choices">
+              <label><input type="checkbox" name="options" value="12"><span>12 in. jumper wire</span></label>
+              <label><input type="checkbox" name="options" value="RS"><span>Unshunted lamp holders</span></label>
+            </div>
+          </fieldset>
+          <div class="catalog">
+            <p class="caption">Catalog number</p>
+            <output id="catalog-number"></output>
+          </div>
+          <div class="button-row">
+            <button class="button" type="submit">Add to project schedule</button>
+            <a class="button button-outline" href="#rep">Contact your rep</a>
+          </div>
+          <div class="schedule" id="schedule" aria-live="polite" hidden>
+            <h3>Project schedule</h3>
+            <ul id="schedule-list"></ul>
+          </div>
+        </form>
       </section>
 
       <section class="page-section">
@@ -116,5 +178,7 @@
       </nav>
     </div>
   </footer>
+  <script src="../js/product.js"></script>
+  <script src="../js/product-page.js"></script>
 </body>
 </html>

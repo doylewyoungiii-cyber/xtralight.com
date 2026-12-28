@@ -39,7 +39,7 @@
       <section class="page-section columns">
         <div>
           <h2>Specifications</h2>
-          <p class="intro">See the spec sheet for options and dimensions.</p>
+          <p class="intro">See the spec sheet for dimensions.</p>
         </div>
         <dl class="specs">
           <div><dt>Series</dt><dd>GLL</dd></div>
@@ -51,6 +51,142 @@
           <div><dt>BAA</dt><dd>Compliant</dd></div>
           <div><dt>BABA</dt><dd>Compliant</dd></div>
         </dl>
+      </section>
+
+      <section class="page-section">
+        <form class="configurator" id="configurator" data-series="GLL" data-limits="[[&quot;size&quot;,[&quot;S&quot;],&quot;lumen-package&quot;,[&quot;7500L&quot;,&quot;10000L&quot;,&quot;16000L&quot;]],[&quot;size&quot;,[&quot;S&quot;],&quot;options&quot;,[&quot;UL&quot;]],[&quot;size&quot;,[&quot;S&quot;],&quot;controls&quot;,[&quot;OS&quot;,&quot;S2&quot;,&quot;S3&quot;,&quot;S7&quot;,&quot;EN&quot;,&quot;CAS&quot;,&quot;SYN&quot;,&quot;CUS&quot;]],[&quot;lumen-package&quot;,[&quot;16000L&quot;],&quot;controls&quot;,[&quot;OS&quot;,&quot;S2&quot;,&quot;S3&quot;,&quot;S7&quot;,&quot;EN&quot;,&quot;CAS&quot;,&quot;SYN&quot;,&quot;CUS&quot;]]]" autocomplete="off">
+          <h2>Build a catalog number</h2>
+          <fieldset name="size" data-joiner="">
+            <legend>Size</legend>
+            <div class="choices">
+              <label><input type="radio" name="size" value="S"><span>Small</span></label>
+              <label><input type="radio" name="size" value="L" checked><span>Large</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="lumen-package" data-joiner="-">
+            <legend>Lumen package</legend>
+            <div class="choices">
+              <label><input type="radio" name="lumen-package" value="2500L" checked><span>2,500 lm</span></label>
+              <label><input type="radio" name="lumen-package" value="5000L"><span>5,000 lm</span></label>
+              <label><input type="radio" name="lumen-package" value="6000L"><span>6,000 lm</span></label>
+              <label><input type="radio" name="lumen-package" value="7500L"><span>7,500 lm</span></label>
+              <label><input type="radio" name="lumen-package" value="10000L"><span>10,000 lm</span></label>
+              <label><input type="radio" name="lumen-package" value="16000L"><span>16,000 lm</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="color-temperature" data-joiner="-">
+            <legend>Color temperature</legend>
+            <div class="choices">
+              <label><input type="radio" name="color-temperature" value="30K"><span>3000K</span></label>
+              <label><input type="radio" name="color-temperature" value="40K" checked><span>4000K</span></label>
+              <label><input type="radio" name="color-temperature" value="50K"><span>5000K</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="voltage-and-dimming" data-joiner="-">
+            <legend>Voltage and dimming</legend>
+            <div class="choices">
+              <label><input type="radio" name="voltage-and-dimming" value="DIM" checked><span>120-277V, 0-10V</span></label>
+              <label><input type="radio" name="voltage-and-dimming" value="48D"><span>480V</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="distribution" data-joiner="-">
+            <legend>Distribution</legend>
+            <div class="choices">
+              <label><input type="radio" name="distribution" value="T5" checked><span>Type V</span></label>
+              <label><input type="radio" name="distribution" value="T3"><span>Type III</span></label>
+              <label><input type="radio" name="distribution" value="T4"><span>Type IV</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="finish" data-joiner="-">
+            <legend>Finish</legend>
+            <div class="choices">
+              <label><input type="radio" name="finish" value="BZ" checked><span>Bronze</span></label>
+              <label><input type="radio" name="finish" value="GY"><span>Gray</span></label>
+              <label><input type="radio" name="finish" value="WH"><span>White</span></label>
+              <label><input type="radio" name="finish" value="CC"><span>Custom color</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="options" data-joiner="-">
+            <legend>Options</legend>
+            <div class="choices">
+              <label><input type="checkbox" name="options" value="EM"><span>Emergency battery</span></label>
+              <label><input type="checkbox" name="options" value="CEM"><span>Cold weather emergency battery</span></label>
+              <label><input type="checkbox" name="options" value="SRG"><span>20 kA surge protector</span></label>
+              <label><input type="checkbox" name="options" value="PND"><span>Pendant mount</span></label>
+              <label><input type="checkbox" name="options" value="UL"><span>Uplight</span></label>
+              <label><input type="checkbox" name="options" value="90C"><span>90 CRI</span></label>
+              <label><input type="checkbox" name="options" value="10Y"><span>10-year warranty</span></label>
+            </div>
+          </fieldset>
+          <fieldset name="controls" data-joiner="-">
+            <legend>Controls</legend>
+            <div class="choices">
+              <label><input type="checkbox" name="controls" value="OS"><span>Occupancy sensor</span></label>
+              <label><input type="checkbox" name="controls" value="S2"><span>Smart sensor, 8 ft high</span></label>
+              <label><input type="checkbox" name="controls" value="S3"><span>Smart sensor, 20 ft high</span></label>
+              <label><input type="checkbox" name="controls" value="S7"><span>Smart sensor, 40 ft high</span></label>
+              <label><input type="checkbox" name="controls" value="EN"><span>Enlighted</span></label>
+              <label><input type="checkbox" name="controls" value="CAS"><span>Casambi</span></label>
+              <label><input type="checkbox" name="controls" value="SYN"><span>Synapse SimplySNAP</span></label>
+              <label><input type="checkbox" name="controls" value="CUS"><span>Custom sensor</span></label>
+            </div>
+          </fieldset>
+          <ul class="hint">
+            <li>The uplight needs the pendant mount. It does not work with surface mounting.</li>
+            <li>Emergency batteries are remote. The lowest ambient is 0°C, or -20°C for the cold weather battery.</li>
+          </ul>
+          <div class="catalog">
+            <p class="caption">Catalog number</p>
+            <output id="catalog-number"></output>
+          </div>
+          <div class="button-row">
+            <button class="button" type="submit">Add to project schedule</button>
+            <a class="button button-outline" href="#rep">Contact your rep</a>
+          </div>
+          <div class="schedule" id="schedule" aria-live="polite" hidden>
+            <h3>Project schedule</h3>
+            <ul id="schedule-list"></ul>
+          </div>
+        </form>
+      </section>
+
+      <section class="page-section columns columns-center">
+        <div>
+          <h2>Light distribution</h2>
+          <p class="intro">Values come from the published IES file you choose.</p>
+          <label class="plot-label" for="plot-picker">IES file</label>
+          <select class="field" id="plot-picker"></select>
+          <dl class="specs">
+            <div><dt>Output</dt><dd id="plot-lumens"></dd></div>
+            <div><dt>Input power</dt><dd id="plot-watts"></dd></div>
+            <div><dt>Peak intensity</dt><dd id="plot-peak"></dd></div>
+            <div><dt>Data basis</dt><dd id="plot-basis"></dd></div>
+          </dl>
+          <p><a class="text-link" id="plot-file" href="#">Download this IES file</a></p>
+        </div>
+        <figure>
+          <svg class="polar" viewBox="-10 0 600 330" role="img" aria-label="Polar candela plot for the selected IES file">
+            <g id="grid-down">
+              <path class="grid" d="M30 24H530M210 24A70 70 0 0 0 350 24M140 24A140 140 0 0 0 420 24M70 24A210 210 0 0 0 490 24M280 24V290M280 24L465 209M280 24L95 209"/>
+              <text x="280" y="312" text-anchor="middle">0°</text>
+              <text x="472" y="226">45°</text>
+              <text x="88" y="226" text-anchor="end">45°</text>
+              <text x="534" y="29">90°</text>
+              <text x="26" y="29" text-anchor="end">90°</text>
+            </g>
+            <g id="grid-full" hidden>
+              <path class="grid" d="M130 160H430M280 10V310M174 54L386 266M386 54L174 266M140 160A140 140 0 0 0 420 160A140 140 0 0 0 140 160M210 160A70 70 0 0 0 350 160A70 70 0 0 0 210 160"/>
+              <text x="288" y="324">0°</text>
+              <text x="438" y="165">90°</text>
+              <text x="122" y="165" text-anchor="end">90°</text>
+              <text x="288" y="16">180°</text>
+            </g>
+            <path class="plane-0" id="plane-0"/>
+            <path class="plane-90" id="plane-90"/>
+            <text x="494" y="60" id="axis-label"></text>
+          </svg>
+          <figcaption class="caption legend"><span>0° to 180° plane</span><span class="dashed">90° to 270° plane</span></figcaption>
+        </figure>
       </section>
 
       <section class="page-section">
@@ -109,5 +245,8 @@
       </nav>
     </div>
   </footer>
+  <script src="../js/product.js"></script>
+  <script src="../js/light-data/garage-light-luminaire.js"></script>
+  <script src="../js/product-page.js"></script>
 </body>
 </html>

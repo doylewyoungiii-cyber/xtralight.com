@@ -46,7 +46,17 @@
         <div>
           <h1>Slim Profile Strip Selectable</h1>
           <p class="caption">SPS series</p>
+          <ul class="marks" aria-label="Ratings and approvals">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9.5C7.5 20 4 17 4 12V6zM8.5 12l2.5 2.5 4.5-5"/></svg>ETL Listed</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-3 4 3 4H5"/></svg>BAA</li>
+          </ul>
           <p class="product-intro">Slim strip with switches on the side of the fixture for output and color temperature: 3500K, 4000K or 5000K, in 2 and 4 ft lengths.</p>
+          <ul class="features">
+            <li>Round or square diffuser, or none</li>
+            <li>Surface or cable mounting, with canopy and pendant optional</li>
+            <li>Optional occupancy and smart sensors</li>
+            <li>0-10V dimming standard</li>
+          </ul>
           <p><a class="button" href="https://www.xtralight.com/wp-content/uploads/2026/09/Slim-Profile-Strip-Selectable.pdf">Spec sheet (PDF)</a></p>
           <dl class="key-figures key-figures-text">
             <div><dt class="caption">Lumens</dt><dd>3,245 to 9,944</dd></div>
@@ -270,29 +280,40 @@
           </ul>
         </div>
         <div>
-          <h3>IES files</h3>
-          <details>
-            <summary>Show all 9</summary>
-          <ul class="file-links">
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS2-P1-CS-DIM-RD-HIGH-CW.ies">SPS2-P1-CS-DIM-RD-HIGH-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS2-P1-CS-DIM-RD-LOW-CW.ies">SPS2-P1-CS-DIM-RD-LOW-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS2-P1-CS-DIM-RD-MED-CW.ies">SPS2-P1-CS-DIM-RD-MED-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS4-P1-CS-DIM-RD-HIGH-CW.ies">SPS4-P1-CS-DIM-RD-HIGH-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS4-P1-CS-DIM-RD-LOW-CW.ies">SPS4-P1-CS-DIM-RD-LOW-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS4-P1-CS-DIM-RD-MED-CW.ies">SPS4-P1-CS-DIM-RD-MED-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS4-P2-CS-DIM-RD-HIGH-CW.ies">SPS4-P2-CS-DIM-RD-HIGH-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS4-P2-CS-DIM-RD-LOW-CW.ies">SPS4-P2-CS-DIM-RD-LOW-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS4-P2-CS-DIM-RD-MED-CW.ies">SPS4-P2-CS-DIM-RD-MED-CW</a></li>
-          </ul>
-          </details>
-        </div>
-        <div>
           <h3>Installation instructions</h3>
           <ul class="file-links">
             <li><a href="https://www.xtralight.com/wp-content/uploads/2026/05/Slim_Profile_Strip_Selectable.pdf">Installation instructions</a></li>
           </ul>
         </div>
       </div>
+      </section>
+
+      <section class="page-section">
+        <h2>IES files</h2>
+        <p class="intro">Lumens are calculated from each published file, and watts are as the file states, so both can differ from the nominal package.</p>
+        <div class="ies-find" hidden>
+          <label for="ies-q">Find by catalog number, lumens or color</label>
+          <input class="field" id="ies-q" type="search" placeholder="SPS2 4000K">
+          <p id="ies-count" role="status"></p>
+        </div>
+        <div class="table-scroll ies-scroll" tabindex="0" role="region" aria-label="IES files">
+          <table class="ies-table" id="ies-table">
+            <thead>
+              <tr><th scope="col">File</th><th scope="col">Lumens</th><th scope="col">Watts</th><th scope="col">lm/W</th><th scope="col">Color</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS2-P1-CS-DIM-RD-HIGH-CW.ies">SPS2-P1-CS-DIM-RD-HIGH-CW</a></th><td>5,054</td><td>40.5</td><td>125</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS2-P1-CS-DIM-RD-LOW-CW.ies">SPS2-P1-CS-DIM-RD-LOW-CW</a></th><td>3,446</td><td>24.6</td><td>140</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS2-P1-CS-DIM-RD-MED-CW.ies">SPS2-P1-CS-DIM-RD-MED-CW</a></th><td>4,295</td><td>32.1</td><td>134</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS4-P1-CS-DIM-RD-HIGH-CW.ies">SPS4-P1-CS-DIM-RD-HIGH-CW</a></th><td>5,065</td><td>40.0</td><td>127</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS4-P1-CS-DIM-RD-LOW-CW.ies">SPS4-P1-CS-DIM-RD-LOW-CW</a></th><td>3,453</td><td>24.0</td><td>144</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS4-P1-CS-DIM-RD-MED-CW.ies">SPS4-P1-CS-DIM-RD-MED-CW</a></th><td>4,304</td><td>32.0</td><td>134</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS4-P2-CS-DIM-RD-HIGH-CW.ies">SPS4-P2-CS-DIM-RD-HIGH-CW</a></th><td>9,101</td><td>84.0</td><td>108</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS4-P2-CS-DIM-RD-LOW-CW.ies">SPS4-P2-CS-DIM-RD-LOW-CW</a></th><td>6,206</td><td>48.0</td><td>129</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/SPS4-P2-CS-DIM-RD-MED-CW.ies">SPS4-P2-CS-DIM-RD-MED-CW</a></th><td>7,733</td><td>64.0</td><td>121</td><td>Selectable</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section class="page-section">

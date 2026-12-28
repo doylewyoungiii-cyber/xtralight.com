@@ -33,6 +33,7 @@
 .reveal-panel { position: absolute; inset: 0 0 0 50%; display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 2.8vh, 30px); padding: 32px var(--edge) 32px clamp(32px, 5vw, 80px); }
 .reveal:nth-child(even) .reveal-panel { inset: 0 50% 0 0; padding: 32px clamp(32px, 5vw, 80px) 32px var(--edge); }
 .reveal-panel > img { align-self: center; width: auto; max-width: 100%; height: clamp(150px, 36vh, 400px); object-fit: contain; transform: translateY(calc((1 - var(--p)) * 12vh)); }
+.reveal-panel > img[src$="opti-bay.webp"] { max-width: min(100%, 421px); } /* half its pixel width, so it stays sharp on high-resolution screens */
 .reveal-panel h3 { font-size: clamp(24px, 2.4vw, 38px); line-height: 1.1; letter-spacing: -.02em; }
 .reveal-panel .specs { font-size: 16px; }
 .reveal-panel .specs dt { flex-basis: 90px; }

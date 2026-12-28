@@ -46,7 +46,21 @@
         <div>
           <h1>Vapor Tight Linear Selectable</h1>
           <p class="caption">VTE series</p>
+          <ul class="marks" aria-label="Ratings and approvals">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9.5C7.5 20 4 17 4 12V6zM8.5 12l2.5 2.5 4.5-5"/></svg>ETL Listed</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Wet location</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l5 2M4 11h5M4 17l5-2M13 4h7v14h-7z"/></svg>IP67</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8v6H8z"/></svg>NEMA 4X</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4"/></svg>NSF listed components</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-3 4 3 4H5"/></svg>BAA</li>
+          </ul>
           <p class="product-intro">Sealed linear luminaire with switches inside the housing for output and color temperature, in 2 and 4 ft lengths.</p>
+          <ul class="features">
+            <li>UL 5VA fiberglass housing with a poured-in-place gasket</li>
+            <li>Ribbed or smooth frosted acrylic lens</li>
+            <li>Surface, cable or chain mounting</li>
+            <li>Wet location sensors optional</li>
+          </ul>
           <p><a class="button" href="https://www.xtralight.com/wp-content/uploads/2026/11/Vapor-Tight-Linear-Selectable.pdf">Spec sheet (PDF)</a></p>
           <dl class="key-figures key-figures-text">
             <div><dt class="caption">Lumens</dt><dd>3,514 to 12,070</dd></div>
@@ -267,29 +281,40 @@
           </ul>
         </div>
         <div>
-          <h3>IES files</h3>
-          <details>
-            <summary>Show all 9</summary>
-          <ul class="file-links">
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE2-P1-CS-DIM-RFA-HIGH-CW.ies">VTE2-P1-CS-DIM-RFA-HIGH-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE2-P1-CS-DIM-RFA-LOW-CW.ies">VTE2-P1-CS-DIM-RFA-LOW-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE2-P1-CS-DIM-RFA-MED-CW.ies">VTE2-P1-CS-DIM-RFA-MED-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE4-P1-CS-DIM-RFA-HIGH-CW.ies">VTE4-P1-CS-DIM-RFA-HIGH-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE4-P1-CS-DIM-RFA-LOW-CW.ies">VTE4-P1-CS-DIM-RFA-LOW-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE4-P1-CS-DIM-RFA-MED-CW.ies">VTE4-P1-CS-DIM-RFA-MED-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE4-P2-CS-DIM-RFA-HIGH-CW.ies">VTE4-P2-CS-DIM-RFA-HIGH-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE4-P2-CS-DIM-RFA-LOW-CW.ies">VTE4-P2-CS-DIM-RFA-LOW-CW</a></li>
-            <li><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE4-P2-CS-DIM-RFA-MED-CW.ies">VTE4-P2-CS-DIM-RFA-MED-CW</a></li>
-          </ul>
-          </details>
-        </div>
-        <div>
           <h3>Installation instructions</h3>
           <ul class="file-links">
             <li><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Vapor-Tight-Linear-Selectable.pdf">Installation instructions</a></li>
           </ul>
         </div>
       </div>
+      </section>
+
+      <section class="page-section">
+        <h2>IES files</h2>
+        <p class="intro">Lumens are calculated from each published file, and watts are as the file states, so both can differ from the nominal package.</p>
+        <div class="ies-find" hidden>
+          <label for="ies-q">Find by catalog number, lumens or color</label>
+          <input class="field" id="ies-q" type="search" placeholder="VTE2 4000K">
+          <p id="ies-count" role="status"></p>
+        </div>
+        <div class="table-scroll ies-scroll" tabindex="0" role="region" aria-label="IES files">
+          <table class="ies-table" id="ies-table">
+            <thead>
+              <tr><th scope="col">File</th><th scope="col">Lumens</th><th scope="col">Watts</th><th scope="col">lm/W</th><th scope="col">Color</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE2-P1-CS-DIM-RFA-HIGH-CW.ies">VTE2-P1-CS-DIM-RFA-HIGH-CW</a></th><td>5,794</td><td>38.9</td><td>149</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE2-P1-CS-DIM-RFA-LOW-CW.ies">VTE2-P1-CS-DIM-RFA-LOW-CW</a></th><td>3,724</td><td>23.7</td><td>157</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE2-P1-CS-DIM-RFA-MED-CW.ies">VTE2-P1-CS-DIM-RFA-MED-CW</a></th><td>4,782</td><td>31.4</td><td>152</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE4-P1-CS-DIM-RFA-HIGH-CW.ies">VTE4-P1-CS-DIM-RFA-HIGH-CW</a></th><td>5,794</td><td>38.9</td><td>149</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE4-P1-CS-DIM-RFA-LOW-CW.ies">VTE4-P1-CS-DIM-RFA-LOW-CW</a></th><td>3,732</td><td>23.7</td><td>157</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE4-P1-CS-DIM-RFA-MED-CW.ies">VTE4-P1-CS-DIM-RFA-MED-CW</a></th><td>4,782</td><td>31.4</td><td>152</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE4-P2-CS-DIM-RFA-HIGH-CW.ies">VTE4-P2-CS-DIM-RFA-HIGH-CW</a></th><td>11,782</td><td>81.0</td><td>145</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE4-P2-CS-DIM-RFA-LOW-CW.ies">VTE4-P2-CS-DIM-RFA-LOW-CW</a></th><td>7,588</td><td>48.0</td><td>158</td><td>Selectable</td></tr>
+              <tr><th scope="row"><a href="https://www.xtralight.com/wp-content/uploads/2026/10/VTE4-P2-CS-DIM-RFA-MED-CW.ies">VTE4-P2-CS-DIM-RFA-MED-CW</a></th><td>9,723</td><td>64.0</td><td>152</td><td>Selectable</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section class="page-section">

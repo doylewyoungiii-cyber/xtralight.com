@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const { format, polarPath, initSchedule } = window.XtraLight;
+  const { format, polarPath, keepOne, cordCode, showCord, initSchedule } = window.XtraLight;
   const CCTS = ['30K', '35K', '40K', '50K'];
 
   // Keyed by lumen package, then shade (W = white, B = black).
@@ -94,10 +94,14 @@
   }
 
   function catalogNumber(s) {
-    return ['OBL', s.lumens, s.cct, s.voltage, '90' + s.shade, s.finish, ...s.options].join('-');
+    return ['OBL', s.lumens, s.cct, s.voltage, '90' + s.shade, s.finish, ...s.options.map((code) => (code === 'XX' ? cordCode(form, code) : code))].join('-');
   }
 
+  // One emergency battery, one sensor and one pendant size per luminaire.
+  const ONE_OF = [['EM', 'SDT', 'EM20'], ['OS', 'S2', 'S3', 'S7'], ['PND12', 'PND34']];
+
   function update() {
+    showCord(form);
     const s = selection();
     const perf = PERFORMANCE[s.lumens][s.shade];
     const photo = PHOTOMETRY[s.lumens + s.shade];
@@ -145,7 +149,8 @@
     byId('performance-rows').replaceChildren(...rows);
   }
 
-  form.addEventListener('change', update);
+  form.addEventListener('change', (event) => { keepOne(form, ONE_OF, event); update(); });
+  form.querySelector('[data-cord]').addEventListener('input', update);
   initSchedule(form, () => catalogNumber(selection()));
   renderTable();
   update();

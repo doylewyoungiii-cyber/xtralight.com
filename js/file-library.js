@@ -35,6 +35,17 @@
     return node;
   }
 
+  // Series codes of a product, lower case. "RHB HL" gives rhb, and "EMX0003, EMX0002" gives both.
+  const codes = (product) => product.code.toLowerCase().split(', ').map((code) => code.split(' ')[0]).filter(Boolean);
+
+  // A catalog number such as VTE4-5000L-50K-DIM-RFA starts with its series code, often followed
+  // by a size. Returns the longest series code that starts the search, so VNTW wins over VNT.
+  function seriesOf(search) {
+    const start = search.split(/[\s-]/)[0];
+    return PRODUCTS.flatMap(codes).filter((code) => start.startsWith(code))
+      .sort((a, b) => b.length - a.length)[0] || '';
+  }
+
   // Returns the product's files that fit the search words and file type.
   function findFiles(product, words, kind) {
     const about = (product.name + ' ' + product.code + ' ' + product.type).toLowerCase();
@@ -47,7 +58,8 @@
   // For a full catalog number with no exact file: same series and lumen package.
   function findClosest(product, query, kind) {
     const parts = query.split('-');
-    if (parts.length < 3 || product.code.toLowerCase().split(' ')[0] !== parts[0]) return [];
+    const series = seriesOf(query);
+    if (series === '' || !codes(product).includes(series)) return [];
     const output = parts.find((part) => /^\d{4,6}l$/.test(part));
     return product.files.filter((file) => (!kind || file[0] === kind) &&
       (file[0] !== 'ies' || !output || file[1].toLowerCase().includes(output)));
@@ -98,7 +110,7 @@
 
     const search = (find) => pool.map((product) => [product, find(product)]).filter(([, files]) => files.length > 0);
     let results = search((product) => findFiles(product, words, kind));
-    const closest = results.length === 0 && query.includes('-');
+    const closest = results.length === 0 && seriesOf(query) !== '';
     if (closest) results = search((product) => findClosest(product, query, kind));
 
     const total = results.reduce((sum, [, files]) => sum + files.length, 0);

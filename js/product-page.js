@@ -3,12 +3,15 @@
 (function () {
   'use strict';
 
-  const { format, initSchedule } = window.XtraLight;
+  const { format, keepOne, cordCode, showCord, initSchedule } = window.XtraLight;
   const byId = (id) => document.getElementById(id);
 
   function initBuilder(form) {
     const fieldsets = [...form.querySelectorAll('fieldset')];
     const limits = JSON.parse(form.dataset.limits);
+    const oneOf = JSON.parse(form.dataset.oneOf);
+    const needs = JSON.parse(form.dataset.needs);
+    const hasCord = form.querySelector('[data-cord]') !== null;
 
     const chosen = (name) => new FormData(form).getAll(name);
 
@@ -29,19 +32,56 @@
       }
     }
 
+    // Each need is [group, codes, other group, code that has to be ordered with them].
+    function applyNeeds() {
+      for (const [group, codes, target, code] of needs) {
+        if (chosen(group).some((value) => codes.includes(value))) {
+          form.querySelector('input[name="' + target + '"][value="' + code + '"]').checked = true;
+        }
+      }
+    }
+
     function catalogNumber() {
       return fieldsets.reduce((number, { name, dataset }) => number +
-        chosen(name).filter(Boolean).map((code) => dataset.joiner + code).join(''), form.dataset.series);
+        chosen(name).filter(Boolean).map((code) => dataset.joiner + (/^C?XX$/.test(code) ? cordCode(form, code) : code)).join(''), form.dataset.series);
     }
 
     function update() {
+      applyNeeds();
       applyLimits();
+      if (hasCord) showCord(form);
       byId('catalog-number').textContent = catalogNumber();
     }
 
-    form.addEventListener('change', update);
+    // Controls are one per luminaire. Other options that cannot be combined are in data-one-of.
+    const sets = [...oneOf, ...fieldsets.filter((group) => 'one' in group.dataset)
+      .map((group) => [...group.elements].map((input) => input.value))];
+
+    // Shows the plot for the published file closest to the catalog number: same series and size,
+    // then lumen package, then as many of the other codes as match.
+    function matchPlot() {
+      const picker = byId('plot-picker');
+      if (!picker) return;
+      const want = catalogNumber().split('-');
+      let best = -1;
+      let bestScore = 0;
+      [...picker.options].forEach((option, index) => {
+        const have = option.text.split('-');
+        if (have[0] !== want[0]) return;
+        const score = 1 + (have[1] === want[1] ? 10 : 0) + have.slice(2).filter((code) => want.includes(code)).length;
+        if (score > bestScore) { best = index; bestScore = score; }
+      });
+      if (best >= 0 && bestScore > 10 && picker.selectedIndex !== best) {
+        picker.selectedIndex = best;
+        picker.dispatchEvent(new Event('change'));
+      }
+    }
+
+    form.addEventListener('change', (event) => { keepOne(form, sets, event); update(); matchPlot(); });
+    if (hasCord) form.querySelector('[data-cord]').addEventListener('input', update);
     initSchedule(form, catalogNumber);
     update();
+    matchPlot();
   }
 
   // Rounds up to a clean number for the plot's outer ring.
@@ -75,6 +115,13 @@
       const uplight = at0.length > 19;
       const frame = uplight ? FULL : DOWN;
       const axis = outerRing(plot.peak);
+      // Roadway optics peak between the two standard planes, so the plane through the peak is drawn too.
+      const peakPlane = plot.peakCurves ? plot.peakCurves : null;
+      const offPlane = Math.max(...plot.curves.flat()) < plot.peak * 0.95;
+      byId('plane-peak').setAttribute('d', peakPlane ? curve(peakPlane[0], peakPlane[1], axis, frame) : '');
+      byId('polar-plot').classList.toggle('has-peak-plane', peakPlane !== null);
+      byId('legend-peak').hidden = peakPlane === null;
+      if (peakPlane) byId('legend-peak').textContent = format(plot.peakPlane) + '° to ' + format(plot.peakPlane + 180) + '° plane, through the peak';
       byId('grid-down').toggleAttribute('hidden', uplight);
       byId('grid-full').toggleAttribute('hidden', !uplight);
       byId('plane-0').setAttribute('d', curve(at0, at180, axis, frame));
@@ -82,7 +129,8 @@
       byId('axis-label').textContent = format(axis) + ' cd';
       byId('plot-lumens').textContent = format(plot.lumens) + ' lm';
       byId('plot-watts').textContent = plot.watts ? format(plot.watts) + ' W' : 'Ask your rep';
-      byId('plot-peak').textContent = format(plot.peak) + ' cd at ' + format(plot.peakAngle) + '°';
+      byId('plot-peak').textContent = format(plot.peak) + ' cd at ' + format(plot.peakAngle) + '° from straight down' +
+        (peakPlane ? ', in the ' + format(plot.peakPlane) + '° plane' : offPlane ? ', between the two planes drawn' : '');
       byId('plot-basis').textContent = basis(plot);
       byId('plot-file').href = plot.file.startsWith('http') ? plot.file : 'https://www.xtralight.com/wp-content/uploads/' + plot.file;
       byId('plot-file').textContent = plot.file.toLowerCase().endsWith('.zip') ? 'Download all IES files (ZIP)' : 'Download this IES file';
@@ -93,6 +141,6 @@
     show();
   }
 
-  if (byId('configurator')) initBuilder(byId('configurator'));
   if (byId('plot-picker')) initPlot(byId('plot-picker'), window.XtraLightPlots);
+  if (byId('configurator')) initBuilder(byId('configurator'));
 })();

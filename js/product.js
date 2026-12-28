@@ -43,6 +43,29 @@ window.XtraLight = (function () {
     }
   }
 
+  // Clears the other choices in a set when one is picked. Each set lists option codes that
+  // cannot be combined, such as two emergency batteries.
+  function keepOne(form, sets, { target }) {
+    if (target.type !== 'checkbox' || !target.checked) return;
+    const clashing = sets.filter((set) => set.includes(target.value)).flat();
+    for (const other of form.querySelectorAll('input[type="checkbox"]')) {
+      if (other !== target && clashing.includes(other.value)) other.checked = false;
+    }
+  }
+
+  // Shows the length field while a cord is chosen, and puts the length where the spec sheet
+  // writes XX. Until a length is typed, the number shows what is missing.
+  function cordCode(form, code) {
+    const field = form.querySelector('[data-cord]');
+    const feet = parseInt(field.value, 10);
+    return code.replace('XX', feet > 0 ? String(feet) : '[cord length]');
+  }
+
+  function showCord(form) {
+    const chosen = [...form.elements].some((input) => input.checked && /^C?XX$/.test(input.value));
+    form.querySelector('.cord-length').hidden = !chosen;
+  }
+
   // The schedule is kept in this browser, so it carries across product pages.
   function load() {
     try {
@@ -104,5 +127,5 @@ window.XtraLight = (function () {
     render();
   }
 
-  return { format, polarPath, polarCurve, limitChoices, initSchedule };
+  return { format, polarPath, polarCurve, limitChoices, keepOne, cordCode, showCord, initSchedule };
 })();

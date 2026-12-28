@@ -1,9 +1,10 @@
-/* Opti-Bay (OBL) configurator, photometric plot and performance table.
+/* Opti-Bay (OBL) configurator, photometric plot and performance table. Needs product.js.
    Lumens, watts, efficacy and UGR come from the OBL spec sheet, Rev. 030426.
    Candela values come from the published OBL IES files. */
 (function () {
   'use strict';
 
+  const { format, polarPath, initSchedule } = window.XtraLight;
   const CCTS = ['30K', '35K', '40K', '50K'];
 
   // Keyed by lumen package, then shade (W = white, B = black).
@@ -77,8 +78,6 @@
 
   const form = document.getElementById('configurator');
   const byId = (id) => document.getElementById(id);
-  const format = (value) => value.toLocaleString('en-US');
-  const schedule = [];
 
   function selection() {
     const data = new FormData(form);
@@ -94,18 +93,6 @@
 
   function catalogNumber(s) {
     return ['OBL', s.lumens, s.cct, s.voltage, '90' + s.shade, s.finish, ...s.options].join('-');
-  }
-
-  // Mirrors one plane of candela values into a closed polar curve.
-  function polarPath(candela, axis) {
-    const point = (index, side) => {
-      const angle = index * 5 * Math.PI / 180;
-      const radius = candela[index] / axis * 210;
-      return (280 + side * radius * Math.sin(angle)).toFixed(1) + ' ' + (24 + radius * Math.cos(angle)).toFixed(1);
-    };
-    const right = candela.map((_, i) => point(i, 1)).reverse();
-    const left = candela.map((_, i) => point(i, -1)).slice(1);
-    return 'M' + right.concat(left).join('L') + 'Z';
   }
 
   function update() {
@@ -136,26 +123,6 @@
     byId('plot-shows').textContent = format(parseInt(s.lumens, 10)) + ' lm with ' + shadeName + ' shade';
   }
 
-  function renderSchedule() {
-    const list = byId('schedule-list');
-    byId('schedule').hidden = schedule.length === 0;
-    list.replaceChildren(...schedule.map((number, index) => {
-      const type = String.fromCharCode(65 + index);
-      const item = document.createElement('li');
-      const label = document.createElement('strong');
-      const text = document.createElement('span');
-      const remove = document.createElement('button');
-      label.textContent = 'Type ' + type;
-      text.textContent = number;
-      remove.type = 'button';
-      remove.textContent = 'Remove';
-      remove.setAttribute('aria-label', 'Remove type ' + type);
-      remove.addEventListener('click', () => { schedule.splice(index, 1); renderSchedule(); });
-      item.append(label, text, remove);
-      return item;
-    }));
-  }
-
   function renderTable() {
     const rows = [];
     for (const [name, shades] of Object.entries(PERFORMANCE)) {
@@ -175,14 +142,7 @@
   }
 
   form.addEventListener('change', update);
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const number = catalogNumber(selection());
-    // Types run A to Z, and a duplicate would be the same luminaire.
-    if (schedule.length < 26 && !schedule.includes(number)) schedule.push(number);
-    renderSchedule();
-  });
-
+  initSchedule(form, () => catalogNumber(selection()));
   renderTable();
   update();
 })();

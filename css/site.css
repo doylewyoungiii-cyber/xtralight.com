@@ -16,7 +16,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: #fff; color: var(--black); font: 16px/1.55 var(--font); }
-img { max-width: 100%; }
+img { max-width: 100%; height: auto; }
+picture { display: contents; }
 h1, h2, h3, p, dl, dd, figure { margin: 0; }
 h1, h2, h3 { font-weight: 900; text-wrap: balance; }
 h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -.01em; }
@@ -52,6 +53,24 @@ a:hover { color: var(--black); }
 .main-nav { display: flex; flex-wrap: wrap; flex: 1 1 560px; gap: 0 24px; font-size: 15px; font-weight: 600; }
 .main-nav a, .footer-nav a { padding-block: 12px; color: var(--black); text-decoration: none; white-space: nowrap; }
 .main-nav a:hover, .footer-nav a:hover { color: var(--blue-text); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.site-menu { display: contents; }
+.site-search { display: flex; }
+.site-search .field { flex: none; width: 140px; height: 40px; padding: 0 12px; font-size: 15px; box-shadow: inset 0 0 0 1px var(--gray); }
+.menu-button { display: none; margin-left: auto; min-height: 44px; padding: 8px 16px; border: 2px solid var(--black); background: #fff; color: var(--black); font: 700 15px var(--font); cursor: pointer; }
+@media (min-width: 1280px) {
+  .site-header .wrap { column-gap: 24px; }
+  .main-nav { flex-wrap: nowrap; gap: 0 20px; }
+}
+@media (max-width: 1279px) {
+  .js .menu-button { display: block; }
+  .js .site-menu { display: none; }
+  .js .site-menu.open, .site-menu { display: flex; flex-direction: column; align-items: stretch; flex: 1 1 100%; gap: 12px; padding-bottom: 8px; }
+  .site-menu .main-nav { flex: none; flex-direction: column; }
+  .site-menu .main-nav a { border-top: 1px solid var(--gray-light); }
+  .site-search .field { flex: 1 1 auto; width: auto; height: 48px; }
+  .site-menu .button { text-align: center; }
+}
 .site-footer { padding-block: 48px; background: var(--gray-wash); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 32px 64px; }
 .site-footer .logo { mix-blend-mode: multiply; }
@@ -183,14 +202,6 @@ select#plot-picker { display: block; width: 100%; margin-block: 8px 20px; box-sh
 .product-table .not-stated { color: var(--gray-dark); }
 .file-links { display: flex; flex-wrap: wrap; gap: 2px 14px; }
 .no-results { padding: 32px 24px; background: var(--gray-wash); }
-@media (max-width: 860px) {
-  .product-table thead { display: none; }
-  .product-table tr { display: block; padding-block: 16px; border-top: 2px solid var(--black); }
-  .product-table tbody th, .product-table td { display: flex; gap: 4px 16px; width: auto; padding: 4px 0; border: 0; }
-  .product-table tbody th { flex-direction: column; gap: 0; padding-bottom: 8px; font-size: 18px; }
-  .product-table td::before { content: attr(data-label); flex: 0 0 110px; color: var(--gray-dark); }
-  .file-links a { padding-block: 8px; }
-}
 [hidden] { display: none !important; }
 .product-list { padding-bottom: clamp(48px, 7vw, 88px); }
 
@@ -213,11 +224,16 @@ select#plot-picker { display: block; width: 100%; margin-block: 8px 20px; box-sh
 .file-sample { margin: 0 0 8px; padding: 16px 20px; overflow-x: auto; background: var(--gray-wash); font-size: 16px; line-height: 1.6; }
 .file-sample ~ .file-sample { margin-top: 24px; }
 .page-section .photo-needed { aspect-ratio: 4 / 3; color: #fff; }
+
+/* Text tables of two to four columns stack on phones. Wider ones scroll: see .pinned */
 @media (max-width: 700px) {
   .stack-table, .stack-table tbody { display: block; min-width: 0; width: 100%; }
   .stack-table thead { position: absolute; clip-path: inset(50%); }
   .stack-table tr { display: block; padding-block: 12px; border-bottom: 1px solid var(--gray-light); }
   .stack-table tbody th, .stack-table tbody td { display: block; padding: 2px 0; border: 0; white-space: normal !important; }
+  .stack-table.spec-table thead { display: block; width: 1px; height: 1px; overflow: hidden; }
+  .stack-table.spec-table tbody td { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
+  .stack-table.spec-table td::before { content: attr(data-label); color: var(--gray-dark); }
 }
 
 /* Application pages */
@@ -231,11 +247,6 @@ select#plot-picker { display: block; width: 100%; margin-block: 8px 20px; box-sh
 .page-intro.columns { max-width: none; }
 .spec-table th, .spec-table td { white-space: normal; vertical-align: top; }
 .spec-table .text-link { display: inline-block; min-height: 0; padding-block: 2px; line-height: 1.4; }
-@media (max-width: 700px) {
-  .spec-table thead { display: block; width: 1px; height: 1px; overflow: hidden; }
-  .spec-table tbody td { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
-  .spec-table td::before { content: attr(data-label); color: var(--gray-dark); }
-}
 .market .text-link { display: inline-block; margin-top: 12px; }
 
 /* Product pages built from the product data */
@@ -266,3 +277,76 @@ select#plot-picker { display: block; width: 100%; margin-block: 8px 20px; box-sh
 .market-pictured > img { width: 100%; height: 200px; object-fit: cover; }
 .market-pictured > .cutout { object-fit: contain; }
 .project-thumb { display: block; width: 100%; max-width: 420px; height: 240px; margin-top: 16px; object-fit: cover; object-position: center 30%; }
+
+/* Catalog number builder: cord length */
+.cord-length { display: block; margin-top: 12px; font-size: 15px; font-weight: 600; }
+.cord-length .field { width: 110px; margin-left: 8px; box-shadow: inset 0 0 0 1px var(--gray); }
+
+/* Fixture pictures. One size and a white ground, so every luminaire reads at the same scale. */
+.fixture-thumb { display: block; width: 96px; height: 72px; margin-bottom: 8px; object-fit: contain; }
+.zone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px 48px; padding-block: 32px; border-top: 2px solid var(--black); }
+.zone > div > p { margin-top: 10px; max-width: 34ch; }
+.zone-fixtures { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 28px 32px; margin: 0; padding: 0; list-style: none; }
+.zone-fixtures img { display: block; width: 100%; height: 170px; margin-bottom: 12px; object-fit: contain; }
+.zone-fixtures a, .zone-fixtures b { font-weight: 700; }
+.zone-fixtures p { font-size: 15px; }
+@media (max-width: 860px) { .zone { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .zone-fixtures { grid-template-columns: 1fr 1fr; gap: 24px 16px; } .zone-fixtures img { height: 120px; } }
+.market-pictures { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
+.market-one { grid-template-columns: minmax(0, 1fr); }
+.market-pictures img { width: 100%; height: 180px; object-fit: contain; }
+.market-pictures img.place { object-fit: cover; }
+
+/* More views of a lead product */
+.more-views { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; padding-block: 48px 0; }
+.more-views img { display: block; width: 100%; height: 320px; margin-bottom: 8px; object-fit: contain; }
+.more-views img.place { object-fit: cover; }
+
+/* Performance tables on the data-built pages */
+.data-table caption { padding-bottom: 12px; text-align: left; }
+.data-table-short { min-width: 560px; }
+.spec-groups .specs { overflow-wrap: anywhere; }
+
+/* Request form */
+.request-form { display: grid; gap: 22px; max-width: 760px; padding: clamp(20px, 2.6vw, 36px); background: var(--gray-wash); }
+.request-form .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 22px; }
+.request-form label, .request-form legend { font-size: 15px; font-weight: 700; }
+.request-form .field, .request-form textarea, .request-form input[type="file"] { display: block; width: 100%; margin-top: 8px; }
+.request-form .field, .request-form textarea { box-shadow: inset 0 0 0 1px var(--gray-dark); }
+.request-form textarea { min-height: 130px; padding: 12px 16px; border: 0; background: #fff; font: 600 16px/1.5 var(--font); }
+.request-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.request-form legend { margin-bottom: 8px; padding: 0; }
+.request-form .hint { font-weight: 400; }
+
+/* Wide tables on phones: the first column stays put and the figures scroll beside it,
+   so rows can still be compared. */
+.scroll-hint { display: none; }
+@media (max-width: 860px) {
+  .scroll-hint { display: block; margin-top: 12px; }
+  .pinned { overflow-x: auto; }
+  .pinned table { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; }
+  .pinned th:first-child { position: sticky; left: 0; z-index: 1; width: 148px; min-width: 148px; max-width: 148px; background: #fff; box-shadow: 1px 0 0 var(--gray-light); white-space: normal; }
+  .pinned :is(th, td) { padding: 10px 12px; font-size: 14px; vertical-align: top; }
+  .pinned tbody td { max-width: 190px; }
+  .pinned .fixture-thumb { width: 72px; height: 54px; }
+}
+
+/* Light plots: the plane that holds the peak, for beams that aim to one side */
+.polar .plane-peak { fill: var(--blue); fill-opacity: .14; stroke: var(--blue); stroke-width: 3.5; }
+.polar.has-peak-plane .plane-0 { fill: none; stroke: var(--gray); stroke-width: 2.5; }
+.polar.has-peak-plane + .legend .plane-0-key::before { border-color: var(--gray); }
+@media (max-width: 700px) {
+  .polar { overflow: visible; font-size: 24px; }
+}
+
+/* Long performance tables start closed */
+.perf summary { padding-block: 10px; color: var(--blue-text); font-weight: 700; cursor: pointer; }
+.page-section .table-scroll + h3, .page-section .perf + h3 { margin-top: 32px; }
+.key-figures-text dd { font-size: 22px; }
+
+/* Zones on the application pages */
+.zones { margin-top: 28px; }
+.zone h3 { font-size: 25px; }
+.zone-fixtures a { display: block; }
+.place-photo { max-height: 440px; object-fit: cover; }
+.more-views { margin-bottom: 32px; }

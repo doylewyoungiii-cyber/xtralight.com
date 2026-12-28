@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a layout, quote or sample | XtraLight</title>
+  <meta name="description" content="Send XtraLight a ceiling or site plan for a photometric layout, or ask for pricing or a sample. Your saved project schedule fills in the catalog numbers.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&amp;family=Barlow+Condensed:wght@500&amp;display=swap">
+  <link rel="canonical" href="https://www.xtralight.com/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="XtraLight">
+  <meta property="og:title" content="Request a layout, quote or sample | XtraLight">
+  <meta property="og:description" content="Send XtraLight a ceiling or site plan for a photometric layout, or ask for pricing or a sample. Your saved project schedule fills in the catalog numbers.">
+  <meta property="og:url" content="https://www.xtralight.com/contact.html">
+  <meta property="og:image" content="https://www.xtralight.com/images/home/hangar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="index.html"><img class="logo" src="images/logo.png" width="720" height="194" alt="XtraLight LED Lighting Solutions, home"></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      <div class="site-menu" id="site-menu">
+      <nav class="main-nav" aria-label="Main">
+        <a href="products/index.html">Products</a>
+        <a href="applications/index.html">Applications</a>
+        <a href="resources.html">Specifier Resources</a>
+        <a href="engineering.html">Engineering &amp; Testing</a>
+        <a href="projects.html">Projects</a>
+      </nav>
+      <form class="site-search" action="products/index.html" role="search"><label class="visually-hidden" for="site-q">Search products</label><input class="field" id="site-q" name="q" type="search" placeholder="Search"></form>
+      <a class="button" href="reps.html">Find a rep</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="page-intro">
+        <h1>Request a layout, quote or sample</h1>
+        <p class="product-intro">Choose what you need. Catalog numbers saved in your project schedule are filled in for you.</p>
+      </section>
+
+      <section class="page-section">
+        <!-- TODO: vendor to connect this form. It sends nothing until the action below points at a working address and js/contact.js is updated -->
+        <form class="request-form" id="request-form" method="post" enctype="multipart/form-data">
+          <fieldset>
+            <legend>What do you need?</legend>
+            <div class="choices">
+              <label><input type="radio" name="type" value="layout" checked><span>Photometric layout</span></label>
+              <label><input type="radio" name="type" value="quote"><span>Quote</span></label>
+              <label><input type="radio" name="type" value="sample"><span>Sample</span></label>
+            </div>
+          </fieldset>
+          <div class="pair">
+            <div>
+              <label for="name">Name</label>
+              <input class="field" id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div>
+              <label for="company">Company</label>
+              <input class="field" id="company" name="company" type="text" autocomplete="organization">
+            </div>
+          </div>
+          <div class="pair">
+            <div>
+              <label for="email">Email</label>
+              <input class="field" id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div>
+              <label for="phone">Phone, optional</label>
+              <input class="field" id="phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+          </div>
+          <div class="pair">
+            <div>
+              <label for="project">Project name</label>
+              <input class="field" id="project" name="project" type="text">
+            </div>
+            <div>
+              <label for="place">Project city and state</label>
+              <input class="field" id="place" name="place" type="text">
+            </div>
+          </div>
+          <div>
+            <label for="catalog">Catalog numbers, one per line</label>
+            <textarea id="catalog" name="catalog" spellcheck="false" aria-describedby="catalog-hint"></textarea>
+            <span class="hint" id="catalog-hint">For a quote, add quantities, such as 24 x SHB-20000L-40K. Leave blank if you want a recommendation.</span>
+          </div>
+          <div data-for="layout">
+          <div class="pair">
+            <div>
+              <label for="height">Mounting height</label>
+              <input class="field" id="height" name="height" type="text" aria-describedby="height-hint"><span class="hint" id="height-hint">Above the floor, in feet</span>
+            </div>
+            <div>
+              <label for="target">Light level needed</label>
+              <input class="field" id="target" name="target" type="text" aria-describedby="target-hint"><span class="hint" id="target-hint">In footcandles or lux, and where it is measured</span>
+            </div>
+          </div>
+          </div>
+          <div data-for="layout">
+            <label for="plan">Reflected ceiling plan or site plan</label>
+            <input id="plan" name="plan" type="file" multiple accept=".pdf,.dwg,.dxf,.rvt,.ifc,.jpg,.png">
+            <span class="hint">PDF, DWG, DXF, RVT, IFC, JPG or PNG. Include reflectances and obstructions if you have them.</span>
+          </div>
+          <div data-for="quote">
+          <div class="pair">
+            <div>
+              <label for="bid">Bid date</label>
+              <input class="field" id="bid" name="bid" type="date">
+            </div>
+            <div>
+              <label for="ship">Date needed on site</label>
+              <input class="field" id="ship" name="ship" type="date">
+            </div>
+          </div>
+          </div>
+          <div data-for="sample">
+            <label for="address">Ship the sample to</label>
+            <textarea id="address" name="address" autocomplete="street-address"></textarea>
+          </div>
+          <div>
+            <label for="notes">Anything else</label>
+            <textarea id="notes" name="notes"></textarea>
+          </div>
+          <div class="button-row"><button class="button" type="submit">Send request</button></div>
+          <p id="request-status" role="status" hidden></p>
+          <noscript><p>This form needs scripts turned on. Email the details to engineering@xlm.com instead.</p></noscript>
+        </form>
+      </section>
+
+      <section class="page-section columns">
+        <div>
+          <h2>Prefer to talk?</h2>
+          <p class="intro">Your rep can help with product selection, samples and pricing.</p>
+          <p><a class="button" href="reps.html">Find a rep</a></p>
+        </div>
+        <dl class="specs">
+          <div><dt>Layouts</dt><dd><a href="mailto:engineering@xlm.com">engineering@xlm.com</a></dd></div>
+          <div><dt>Customer service</dt><dd><a href="mailto:customerservice@xlm.com">customerservice@xlm.com</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+17139439927">713-943-9927</a></dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-brand">
+        <img class="logo" src="images/logo.png" width="720" height="194" alt="XtraLight LED Lighting Solutions">
+        <p class="tagline">Working Harder. <span>Lighting Smarter.®</span></p>
+      </div>
+      <address>8812 Frey Road<br>Houston, TX 77034<br><a href="tel:+17139439927">713-943-9927</a></address>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="company.html">Company</a>
+        <a href="company.html#careers">Careers</a>
+        <a href="https://blog.xtralight.com/">News</a>
+        <a href="warranty.html">Warranty</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/contact.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

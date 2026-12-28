@@ -3,15 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Warranty: five-year limited coverage | XtraLight</title>
-  <meta name="description" content="What the XtraLight five-year limited warranty covers, what it leaves out, and how to make a claim.">
+  <title>Five-year limited warranty | XtraLight</title>
+  <meta name="description" content="What the XtraLight five-year limited warranty covers, what it leaves out, which products offer a 10-year option, and how to make a claim.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&amp;family=Barlow+Condensed:wght@500&amp;display=swap">
+  <link rel="canonical" href="https://www.xtralight.com/warranty.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="XtraLight">
+  <meta property="og:title" content="Five-year limited warranty | XtraLight">
+  <meta property="og:description" content="What the XtraLight five-year limited warranty covers, what it leaves out, which products offer a 10-year option, and how to make a claim.">
+  <meta property="og:url" content="https://www.xtralight.com/warranty.html">
+  <meta property="og:image" content="https://www.xtralight.com/images/home/hangar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.png">
   <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
       <a href="index.html"><img class="logo" src="images/logo.png" width="720" height="194" alt="XtraLight LED Lighting Solutions, home"></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      <div class="site-menu" id="site-menu">
       <nav class="main-nav" aria-label="Main">
         <a href="products/index.html">Products</a>
         <a href="applications/index.html">Applications</a>
@@ -19,7 +31,9 @@
         <a href="engineering.html">Engineering &amp; Testing</a>
         <a href="projects.html">Projects</a>
       </nav>
+      <form class="site-search" action="products/index.html" role="search"><label class="visually-hidden" for="site-q">Search products</label><input class="field" id="site-q" name="q" type="search" placeholder="Search"></form>
       <a class="button" href="reps.html">Find a rep</a>
+      </div>
     </div>
   </header>
 
@@ -79,7 +93,10 @@
     <section class="rep on-blue" id="rep">
       <div class="wrap">
         <h2>Need a layout, a custom output or pricing?</h2>
-        <a class="button button-white" href="reps.html">Find your XtraLight rep</a>
+        <div class="button-row">
+          <a class="button button-white" href="contact.html">Request a layout, quote or sample</a>
+          <a class="button button-outline" href="reps.html">Find your XtraLight rep</a>
+        </div>
       </div>
     </section>
   </main>
@@ -99,5 +116,6 @@
       </nav>
     </div>
   </footer>
+  <script src="js/site.js"></script>
 </body>
 </html>

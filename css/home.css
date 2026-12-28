@@ -22,7 +22,7 @@
 /* A full-width photo slides aside to show the luminaire. --p runs from 0 to 1. */
 .reveal { height: 200vh; }
 .reveal-stage { --p: 0; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
-.reveal-photo { position: absolute; inset: 0 calc(var(--p) * 50%) 0 0; overflow: hidden; }
+.reveal-photo { z-index: 1; position: absolute; inset: 0 calc(var(--p) * 50%) 0 0; overflow: hidden; }
 .reveal:nth-child(even) .reveal-photo { inset: 0 0 0 calc(var(--p) * 50%); }
 .reveal-photo img { width: 100%; height: 100%; object-fit: cover; }
 .reveal-photo::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(#0000, #000000b0); }
@@ -45,10 +45,10 @@
 .catalog-index { padding: clamp(56px, 7vw, 104px) var(--edge); }
 
 .support { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-.support > img { width: 100%; height: 100%; min-height: 460px; max-height: 720px; object-fit: cover; }
+.support > picture > img { width: 100%; height: 100%; min-height: 460px; max-height: 720px; object-fit: cover; }
 .support > div { display: grid; gap: 22px; align-content: center; justify-items: start; padding: clamp(44px, 5vw, 80px) var(--edge) clamp(44px, 5vw, 80px) clamp(28px, 5vw, 80px); }
 .support-right { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
-.support-right > img { order: 2; }
+.support-right > picture > img { order: 2; }
 .support-right > div { padding-inline: var(--edge) clamp(28px, 5vw, 80px); }
 .support p { max-width: 44ch; font-size: 18px; }
 .support .buy { margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--gray-light); font-size: 16px; }
@@ -72,13 +72,13 @@
   .opening { grid-template-columns: minmax(0, 1fr); }
   .opening .button { padding-inline: 16px; }
   .reveal { height: auto; }
-  .reveal-stage { position: static; height: auto; min-height: 0; display: flex; flex-direction: column-reverse; }
+  .reveal-stage { position: static; height: auto; min-height: 0; display: flex; flex-direction: column; }
   .reveal .reveal-photo, .reveal:nth-child(even) .reveal-photo { position: relative; inset: auto; height: 74vh; height: 74svh; }
   .reveal .reveal-panel, .reveal:nth-child(even) .reveal-panel { position: static; padding: 36px var(--edge); }
   .reveal-panel > img { height: auto; max-height: 280px; transform: none; }
   .support, .support-right { grid-template-columns: minmax(0, 1fr); }
-  .support-right > img { order: 0; }
-  .support > img { min-height: 0; aspect-ratio: 3 / 2; }
+  .support-right > picture > img { order: 0; }
+  .support > picture > img { min-height: 0; aspect-ratio: 3 / 2; }
   .support > div, .support-right > div { padding-inline: var(--edge); }
   .catalog-index ul { columns: 1; }
   .file-counts { grid-template-columns: 1fr 1fr; gap: 28px 20px; }

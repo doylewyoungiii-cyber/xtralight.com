@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viento Flood Large (VNFL) | XtraLight</title>
+  <meta name="description" content="LED flood light, 13,200 to 37,300 lm, IP66, 20 kA surge protection. Six distributions, with spec sheet, IES and Revit files.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&amp;family=Barlow+Condensed:wght@500&amp;display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="../index.html"><img class="logo" src="../images/logo.png" width="720" height="194" alt="XtraLight LED Lighting Solutions, home"></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="../products/index.html">Products</a>
+        <a href="../applications/index.html">Applications</a>
+        <a href="../resources.html">Specifier Resources</a>
+        <a href="../engineering.html">Engineering &amp; Testing</a>
+        <a href="../projects.html">Projects</a>
+      </nav>
+      <a class="button" href="../reps.html">Find a rep</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Products</a> / Viento Flood Large</nav>
+
+      <section class="columns product">
+        <div>
+          <h1>Viento Flood Large</h1>
+          <p class="caption">VNFL series</p>
+          <p class="product-intro">LED flood light for sites, parking, dealerships, parks and secured perimeters. Six light distributions, from a 15° spot to a wide open flood. For classified areas, see the <a href="hazardous-location.html">hazardous location version</a>.</p>
+          <img class="product-photo" src="../images/viento-flood-large.jpg" alt="Viento Flood Large in bronze on an adjustable slip fitter">
+          <dl class="key-figures">
+            <div><dt class="caption">Delivered lumens</dt><dd id="lumens"></dd></div>
+            <div><dt class="caption">Input power</dt><dd id="watts"></dd></div>
+            <div><dt class="caption">Lumens per watt</dt><dd id="efficacy"></dd></div>
+            <div><dt class="caption">NEMA type, H × V</dt><dd id="nema-type"></dd></div>
+          </dl>
+          <p class="caption table-note">Output is shown at 4000K.</p>
+        </div>
+
+        <form class="configurator" id="configurator" autocomplete="off">
+          <h2>Build a catalog number</h2>
+          <fieldset>
+            <legend>Optic</legend>
+            <div class="choices">
+              <label><input type="radio" name="optic" value="15"><span>15°</span></label>
+              <label><input type="radio" name="optic" value="30"><span>30°</span></label>
+              <label><input type="radio" name="optic" value="60" checked><span>60°</span></label>
+              <label><input type="radio" name="optic" value="90"><span>90°</span></label>
+              <label><input type="radio" name="optic" value="AS"><span>Asymmetric</span></label>
+              <label><input type="radio" name="optic" value="NO"><span>No optic</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Output size</legend>
+            <div class="choices">
+              <label><input type="radio" name="size" value="100"><span>100</span></label>
+              <label><input type="radio" name="size" value="150"><span>150</span></label>
+              <label><input type="radio" name="size" value="200" checked><span>200</span></label>
+              <label><input type="radio" name="size" value="240"><span>240</span></label>
+              <label><input type="radio" name="size" value="300"><span>300</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Color temperature</legend>
+            <div class="choices">
+              <label><input type="radio" name="cct" value="30K"><span>3000K</span></label>
+              <label><input type="radio" name="cct" value="40K" checked><span>4000K</span></label>
+              <label><input type="radio" name="cct" value="50K"><span>5000K</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Input voltage, 0-10V dimming</legend>
+            <div class="choices">
+              <label><input type="radio" name="voltage" value="DIM" checked><span>120-277V</span></label>
+              <label><input type="radio" name="voltage" value="48D"><span>347-480V</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Finish</legend>
+            <div class="choices">
+              <label><input type="radio" name="finish" value="BZ" checked><span>Bronze</span></label>
+              <label><input type="radio" name="finish" value="WH"><span>White</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Mounting</legend>
+            <div class="choices">
+              <label><input type="radio" name="mounting" value="TRL"><span>Trunnion</span></label>
+              <label><input type="radio" name="mounting" value="ASF" checked><span>Adjustable slip fitter</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Controls</legend>
+            <div class="choices">
+              <label><input type="radio" name="control" value="N" checked><span>None</span></label>
+              <label><input type="radio" name="control" value="7"><span>Twist-lock receptacle</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Options</legend>
+            <div class="choices">
+              <label><input type="checkbox" name="option" value="TB"><span>Terminal block</span></label>
+              <label><input type="checkbox" name="option" value="10Y"><span>10-year warranty</span></label>
+            </div>
+          </fieldset>
+          <p class="hint">The 15°, 30° and asymmetric optics use normal output (N) models. The 60°, 90° and no-optic versions use high output (H) models. The 100 size has no published data at 60° or 90°. Ask your rep.</p>
+          <div class="catalog">
+            <p class="caption">Catalog number</p>
+            <output id="catalog-number">VNFL-200H-40K-DIM-BZ-60-N-ASF</output>
+          </div>
+          <div class="button-row">
+            <button class="button" type="submit">Add to project schedule</button>
+            <a class="button button-outline" href="#rep">Contact your rep</a>
+          </div>
+          <div class="schedule" id="schedule" aria-live="polite" hidden>
+            <h3>Project schedule</h3>
+            <ul id="schedule-list"></ul>
+          </div>
+        </form>
+      </section>
+
+      <section class="downloads" aria-label="Downloads">
+        <a href="https://www.xtralight.com/wp-content/uploads/2025/06/Viento-Flood-Large.pdf">Spec sheet<small>PDF, 4 pages</small></a>
+        <a id="ies-link" href="https://www.xtralight.com/wp-content/uploads/2019/01/ATAL028482VNFL-300H-40K-DIM-BZ-60-N.ies">IES file<small id="ies-name"></small></a>
+        <a href="https://www.xtralight.com/wp-content/uploads/2019/01/VNF-Large-Slip-Fitter-bim-Family.rfa">Revit, slip fitter<small>RFA</small></a>
+        <a href="https://www.xtralight.com/wp-content/uploads/2019/01/VNF-Large-Trunion-bim-Family.rfa">Revit, trunnion<small>RFA</small></a>
+        <a href="https://www.xtralight.com/wp-content/uploads/2019/01/IN0033-VNFL-Installation-Instructions-Rev-1.pdf">Installation instructions<small>PDF, Rev. 1</small></a>
+      </section>
+
+      <section class="section columns columns-center">
+        <div>
+          <h2>Choose the beam first</h2>
+          <p class="intro">Tighter optics throw light farther for poles and tall facades. Wider ones cover ground close to the pole. The asymmetric optic spreads wide in one direction and stays narrow in the other.</p>
+          <dl class="specs">
+            <div><dt>Beam angle, 50%</dt><dd id="beam"></dd></div>
+            <div><dt>Field angle, 10%</dt><dd id="field"></dd></div>
+            <div><dt>NEMA type</dt><dd id="nema-detail"></dd></div>
+          </dl>
+          <p class="caption">Shown for: <span id="plot-shows"></span>, as a share of peak intensity. Angles are horizontal × vertical, calculated from the IES files.</p>
+        </div>
+        <figure>
+          <svg class="polar" viewBox="-10 0 600 330" role="img" aria-label="Beam shape for the selected optic">
+            <path class="grid" d="M30 24H530M210 24A70 70 0 0 0 350 24M140 24A140 140 0 0 0 420 24M70 24A210 210 0 0 0 490 24M280 24V290M280 24L465 209M280 24L95 209"/>
+            <path class="plane-0" id="plane-0"/>
+            <path class="plane-90" id="plane-90"/>
+            <text x="280" y="312" text-anchor="middle">0°</text>
+            <text x="472" y="226">45°</text>
+            <text x="88" y="226" text-anchor="end">45°</text>
+            <text x="534" y="29">90°</text>
+            <text x="26" y="29" text-anchor="end">90°</text>
+          </svg>
+          <figcaption class="caption legend"><span>Horizontal</span><span class="dashed">Vertical</span></figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Performance data</h2>
+        <p class="intro">Delivered lumens at 4000K, for every combination on the spec sheet.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Performance data table">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Model</th><th scope="col">Optic</th><th scope="col">Lumens</th><th scope="col">Watts</th><th scope="col">lm/W</th><th scope="col">NEMA type, H × V</th></tr>
+            </thead>
+            <tbody id="performance-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Specifications</h2>
+        <!-- TODO: engineering to confirm EPA, BABA and TAA status, and that the 2019 IES files match current output -->
+        <div class="columns spec-groups">
+        <div>
+          <h3>Electrical</h3>
+          <dl class="specs">
+            <div><dt>Voltage</dt><dd>120-277V or 347-480V AC</dd></div>
+            <div><dt>Driver</dt><dd>Class 1, constant current</dd></div>
+            <div><dt>Dimming</dt><dd>0-10V standard</dd></div>
+            <div><dt>Surge</dt><dd>20 kA standard</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Environment and construction</h3>
+          <dl class="specs">
+            <div><dt>Ambient</dt><dd>-40°C to +40°C</dd></div>
+            <div><dt>Location</dt><dd>Suitable for wet locations, IP66</dd></div>
+            <div><dt>Housing</dt><dd>One-piece die-cast aluminum with integral heat sink fins</dd></div>
+            <div><dt>Lens</dt><dd>Molded optics behind impact-resistant glass</dd></div>
+            <div><dt>Finish</dt><dd>Bronze or white powder coat. Custom colors, consult factory</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Mounting and controls</h3>
+          <dl class="specs">
+            <div><dt>Slip fitter</dt><dd>Aims through 180° in 10° steps. 34 lb</dd></div>
+            <div><dt>Trunnion</dt><dd>Aims to any angle. 40 lb</dd></div>
+            <div><dt>EPA</dt><dd>[CONFIRM EPA]</dd></div>
+            <div><dt>Photocell</dt><dd>Twist-lock receptacle optional. Photocontrol or shorting cap required, not included</dd></div>
+            <div><dt>Accessories</dt><dd>Vandal shield, wire guard and visor, sold separately</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Compliance</h3>
+          <dl class="specs">
+            <div><dt>Listing</dt><dd>ETL Listed</dd></div>
+            <div><dt>Safety</dt><dd>Complies with UL 1598 and CSA C22.2</dd></div>
+            <div><dt>BAA</dt><dd>Compliant</dd></div>
+            <div><dt>BABA</dt><dd>[CONFIRM STATUS]</dd></div>
+            <div><dt>TAA</dt><dd>[CONFIRM STATUS]</dd></div>
+            <div><dt>RoHS</dt><dd>Compliant</dd></div>
+            <div><dt>Warranty</dt><dd>5-year limited standard, 10-year optional</dd></div>
+          </dl>
+        </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="rep on-blue" id="rep">
+      <div class="wrap">
+        <h2>Need a layout, a custom output or pricing?</h2>
+        <a class="button button-white" href="../reps.html">Find your XtraLight rep</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-brand">
+        <img class="logo" src="../images/logo.png" width="720" height="194" alt="XtraLight LED Lighting Solutions">
+        <p class="tagline">Working Harder. <span>Lighting Smarter.®</span></p>
+      </div>
+      <address>8812 Frey Road<br>Houston, TX 77034<br><a href="tel:+17139439927">713-943-9927</a></address>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../company.html">Company</a>
+        <a href="../company.html#careers">Careers</a>
+        <a href="https://blog.xtralight.com/">News</a>
+        <a href="../warranty.html">Warranty</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../js/product.js"></script>
+  <script src="../js/viento-flood-large.js"></script>
+</body>
+</html>

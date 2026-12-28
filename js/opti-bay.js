@@ -76,6 +76,8 @@
     }
   };
 
+  const IES_FOLDER = 'https://www.xtralight.com/wp-content/uploads/2025/07/';
+
   const form = document.getElementById('configurator');
   const byId = (id) => document.getElementById(id);
 
@@ -108,7 +110,9 @@
     byId('efficacy').textContent = perf.efficacy[cct];
     byId('ugr').textContent = perf.ugr;
     byId('catalog-number').textContent = catalogNumber(s);
-    byId('ies-name').textContent = 'OBL-' + s.lumens + '-40K-DIM-90' + s.shade + '.ies';
+    const iesName = 'OBL-' + s.lumens + '-40K-DIM-90' + s.shade + '.ies';
+    byId('ies-link').href = IES_FOLDER + iesName;
+    byId('ies-name').textContent = iesName;
 
     byId('product-photo').src = '../images/opti-bay-' + shadeName + '.jpg';
     byId('product-photo').alt = photoText;

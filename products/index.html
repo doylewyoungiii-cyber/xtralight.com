@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All products | XtraLight</title>
+  <meta name="description" content="Filter XtraLight LED products by output, voltage, location rating, Buy American status and available IES and Revit files.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&amp;family=Barlow+Condensed:wght@500&amp;display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="../index.html"><img class="logo" src="../images/logo.png" width="720" height="194" alt="XtraLight LED Lighting Solutions, home"></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="../products/index.html">Products</a>
+        <a href="#">Applications</a>
+        <a href="../resources.html">Specifier Resources</a>
+        <a href="../engineering.html">Engineering &amp; Testing</a>
+        <a href="../index.html#projects">Projects</a>
+      </nav>
+      <a class="button" href="../index.html#rep">Find a rep</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="page-intro">
+        <h1>All products</h1>
+        <p class="product-intro">Filter by what the job requires. Each result shows its output, ratings and files.</p>
+      </section>
+
+      <section class="product-list">
+        <form class="filters" id="filters" autocomplete="off">
+          <div>
+            <label for="q">Name or catalog number</label>
+            <input class="field" id="q" name="q" type="search">
+          </div>
+          <div>
+            <label for="type">Product type</label>
+            <select class="field" id="type" name="type"><option value="">All types</option></select>
+          </div>
+          <div>
+            <label for="lumens">Lumens needed per fixture</label>
+            <input class="field" id="lumens" name="lumens" inputmode="numeric" placeholder="20,000">
+          </div>
+          <fieldset>
+            <legend>Location and ratings</legend>
+            <div class="choices">
+              <label><input type="checkbox" name="need" value="hazardous"><span>Class I, Division 2</span></label>
+              <label><input type="checkbox" name="need" value="wet"><span>Wet location</span></label>
+              <label><input type="checkbox" name="need" value="ip66"><span>IP66 or higher</span></label>
+              <label><input type="checkbox" name="need" value="ik10"><span>IK10</span></label>
+              <label><input type="checkbox" name="need" value="nsf"><span>NSF</span></label>
+              <label><input type="checkbox" name="need" value="wildlife"><span>Wildlife</span></label>
+              <label><input type="checkbox" name="need" value="hot"><span>+50°C ambient</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Project requirements</legend>
+            <div class="choices">
+              <label><input type="checkbox" name="need" value="highVoltage"><span>347-480V</span></label>
+              <label><input type="checkbox" name="need" value="baa"><span>BAA</span></label>
+              <label><input type="checkbox" name="need" value="baba"><span>BABA</span></label>
+              <label><input type="checkbox" name="need" value="ies"><span>Has IES</span></label>
+              <label><input type="checkbox" name="need" value="revit"><span>Has Revit</span></label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="results-bar">
+          <h2 id="result-count" role="status"></h2>
+          <button type="reset" form="filters">Clear filters</button>
+        </div>
+        <p id="unknown-output" hidden></p>
+        <p class="no-results" id="no-results" hidden>No product matches every filter. Remove one, or ask your rep about a custom version.</p>
+        <table class="product-table" id="results-table">
+          <thead>
+            <tr><th scope="col">Product</th><th scope="col">Output</th><th scope="col">Voltage</th><th scope="col">Ambient</th><th scope="col">Ratings</th><th scope="col">Buy American</th><th scope="col">Files</th></tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+        <p class="caption table-note">Ranges cover the whole product family, so confirm the exact configuration on the spec sheet. Ask your rep about retrofit kits for decorative outdoor fixtures and custom projects.</p>
+      </section>
+    </div>
+
+    <section class="rep on-blue" id="rep">
+      <div class="wrap">
+        <h2>Need a layout, a custom output or pricing?</h2>
+        <a class="button button-white" href="../index.html#rep">Find your XtraLight rep</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-brand">
+        <img class="logo" src="../images/logo.png" width="720" height="194" alt="XtraLight LED Lighting Solutions">
+        <p class="tagline">Working Harder. <span>Lighting Smarter.®</span></p>
+      </div>
+      <address>8812 Frey Road<br>Houston, TX 77034<br><a href="tel:+17139439927">713-943-9927</a></address>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#">Company</a>
+        <a href="#">Careers</a>
+        <a href="#">News</a>
+        <a href="#">Warranty</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../js/product-data.js"></script>
+  <script src="../js/product-list.js"></script>
+</body>
+</html>

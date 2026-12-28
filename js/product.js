@@ -20,6 +20,29 @@ window.XtraLight = (function () {
     return 'M' + right.concat(left).join('L') + 'Z';
   }
 
+  // Draws a full curve from -90 to 90 degrees, for beams that are not the same
+  // on both sides. values are evenly spaced.
+  function polarCurve(values, axis) {
+    const step = 180 / (values.length - 1);
+    return 'M' + values.map((value, index) => {
+      const angle = (index * step - 90) * Math.PI / 180;
+      const radius = value / axis * 210;
+      return (280 + radius * Math.sin(angle)).toFixed(1) + ' ' + (24 + radius * Math.cos(angle)).toFixed(1);
+    }).join('L') + 'Z';
+  }
+
+  // Disables the choices that do not apply, and moves the selection if needed.
+  function limitChoices(form, name, allowed) {
+    const inputs = [...form.querySelectorAll('input[name="' + name + '"]')];
+    for (const input of inputs) {
+      input.disabled = !allowed.includes(input.value);
+      if (input.disabled && input.type === 'checkbox') input.checked = false;
+    }
+    if (inputs[0].type === 'radio' && !inputs.some((input) => input.checked && !input.disabled)) {
+      inputs.find((input) => !input.disabled).checked = true;
+    }
+  }
+
   // The schedule is kept in this browser, so it carries across product pages.
   function load() {
     try {
@@ -81,5 +104,5 @@ window.XtraLight = (function () {
     render();
   }
 
-  return { format, polarPath, initSchedule };
+  return { format, polarPath, polarCurve, limitChoices, initSchedule };
 })();

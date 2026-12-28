@@ -3,24 +3,22 @@
   'use strict';
 
   // Series code at the start of a catalog number, and its page.
-  // TODO: replace with the full product search.
+  // Anything else goes to the product list.
   const PAGES = {
     OBL: 'products/opti-bay.html',
-    RHB: 'products/round-high-bay-hazardous-location.html',
-    VTH: 'products/hazardous-location.html',
-    VTE: 'products/hazardous-location.html',
-    VNFL: 'products/hazardous-location.html',
-    VNFS: 'products/hazardous-location.html'
+    VNFL: 'products/viento-flood-large.html',
+    VVRT: 'products/vigor-vandal-resistant-troffer.html'
   };
 
   document.getElementById('lookup-form').addEventListener('submit', (event) => {
     event.preventDefault();
-    const series = document.getElementById('lookup').value.trim().toUpperCase().split(/[^A-Z]/)[0];
-    if (Object.hasOwn(PAGES, series)) {
-      window.location.href = PAGES[series];
-    } else {
-      document.getElementById('lookup-result').textContent = 'No match. Try a series code such as OBL or RHB.';
-    }
+    const query = document.getElementById('lookup').value.trim();
+    const series = query.toUpperCase().split(/[^A-Z]/)[0];
+    // A full catalog number or a bare series code opens its page. Words search the list.
+    const isCode = /^[A-Z]+(-|$)/.test(query.toUpperCase());
+    window.location.href = isCode && Object.hasOwn(PAGES, series)
+      ? PAGES[series]
+      : 'products/index.html?q=' + encodeURIComponent(query);
   });
 
   // TODO: connect to the rep locator.

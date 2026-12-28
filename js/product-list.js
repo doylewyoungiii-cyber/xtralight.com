@@ -63,14 +63,54 @@
     return node;
   }
 
+  function picture(product) {
+    const image = element('img');
+    image.width = 480;
+    image.height = 360;
+    image.alt = '';
+    image.loading = 'lazy';
+    image.src = '../images/thumbs/' + product.slug + '.webp';
+    return image;
+  }
+
+  function fileLinks(product, tag) {
+    const list = element(tag, '', 'file-links');
+    list.append(link('Spec sheet', SPEC_FOLDER + product.spec));
+    if (product.ies) list.append(link('IES', '../resources.html?kind=ies&product=' + product.slug));
+    if (product.revit) list.append(link('Revit', '../resources.html?kind=revit&product=' + product.slug));
+    return list;
+  }
+
+  const outputOf = (product) => (product.lumens ? product.lumens.map(format).join(' to ') + ' lm' : product.outputNote);
+
+  // The same card as product_cards() in finish.py, which writes the page for readers without scripts.
+  function card(product) {
+    const node = element('li');
+    const name = link('', product.page);
+    name.className = 'card-name';
+    name.append(picture(product), product.name);
+    node.append(
+      name,
+      element('p', [product.code, product.type].filter(Boolean).join(', '), 'caption'),
+      element('p', outputOf(product) || 'Output: see spec sheet'),
+      element('p', product.ratings.join(', ') || 'Ratings: see spec sheet'),
+      fileLinks(product, 'p')
+    );
+    return node;
+  }
+
   function row(product) {
     const node = document.createElement('tr');
     const head = document.createElement('th');
     head.scope = 'row';
-    head.append(link(product.name, product.page), element('span', [product.code, product.type].filter(Boolean).join(', '), 'caption'));
+    const name = link('', product.page);
+    const image = picture(product);
+    image.className = 'product-thumb';
+    name.append(image, product.name);
+    head.append(name, element('span', [product.code, product.type].filter(Boolean).join(', '), 'caption'));
 
     const cells = [
-      ['Output', product.lumens ? product.lumens.map(format).join(' to ') + ' lm' : product.outputNote || NOT_STATED],
+      ['Output', outputOf(product) || NOT_STATED],
       ['Voltage', product.voltage ? product.voltage.join(', ').replaceAll('-', '\u2011') : NOT_STATED],
       ['Ambient', product.ambient ? product.ambient.map(temperature).join(' to ') + (product.ambientNote ? '. ' + product.ambientNote : '') : NOT_STATED],
       ['Ratings', product.ratings.join(', ') || NOT_STATED],
@@ -83,11 +123,7 @@
 
     const files = document.createElement('td');
     files.dataset.label = 'Files';
-    const list = element('span', '', 'file-links');
-    list.append(link('Spec sheet', SPEC_FOLDER + product.spec));
-    if (product.ies) list.append(link('IES', '../resources.html?kind=ies&product=' + product.slug));
-    if (product.revit) list.append(link('Revit', '../resources.html?kind=revit&product=' + product.slug));
-    files.append(list);
+    files.append(fileLinks(product, 'span'));
 
     node.append(head, ...cells, files);
     return node;
@@ -96,7 +132,17 @@
   const fitsOutput = (product, lumens) => !lumens ||
     Boolean(product.lumens && product.lumens[0] <= lumens && lumens <= product.lumens[1]);
 
-  // Mounting and application options show how many products each would leave, given the other filters.
+  // Each product type shows how many products it would leave, given the other filters.
+  function countTypes(filters, lumens) {
+    const others = PRODUCTS.filter((product) => matches(product, { ...filters, type: '' }) && fitsOutput(product, lumens));
+    for (const choice of form.elements.type) {
+      const count = others.filter((product) => !choice.value || product.type === choice.value).length;
+      choice.parentElement.querySelector('.type-count').textContent = count === 1 ? '1 product' : count + ' products';
+      choice.disabled = Boolean(choice.value) && count === 0 && !choice.checked;
+    }
+  }
+
+  // Mounting and application options do the same.
   function countOptions(name, field, filters, lumens) {
     const others = PRODUCTS.filter((product) => matches(product, { ...filters, [name]: '' }) && fitsOutput(product, lumens));
     for (const option of byId(name).options) {
@@ -122,18 +168,19 @@
     const results = candidates.filter((product) => fitsOutput(product, lumens));
     const unknown = lumens ? candidates.filter((product) => !product.lumens).length : 0;
 
+    countTypes(filters, lumens);
     countOptions('mounting', 'mounting', filters, lumens);
     countOptions('application', 'applications', filters, lumens);
     byId('result-count').textContent = results.length === 1 ? '1 product' : results.length + ' products';
     byId('unknown-output').hidden = unknown === 0;
     byId('unknown-output').textContent = unknown + (unknown === 1 ? ' more matches but its page gives' : ' more match but their pages give') + ' no output range, so check the spec sheet.';
     byId('no-results').hidden = results.length > 0;
-    byId('results-table').hidden = results.length === 0;
-    byId('results').replaceChildren(...results.map(row));
+    byId('results').hidden = view !== 'photos';
+    byId('table-view').hidden = view !== 'table' || results.length === 0;
+    byId('results').replaceChildren(...(view === 'photos' ? results.map(card) : []));
+    byId('table-rows').replaceChildren(...(view === 'table' ? results.map(row) : []));
   }
 
-  const types = [...new Set(PRODUCTS.map((product) => product.type))].sort();
-  byId('type').append(...types.map((type) => new Option(type, type)));
   for (const [name, field] of [['mounting', 'mounting'], ['application', 'applications']]) {
     const values = [...new Set(PRODUCTS.flatMap((product) => product[field]))].sort();
     byId(name).append(...values.map((value) => new Option(value, value)));
@@ -142,10 +189,27 @@
   // Links can open this page with ?q=, ?type=, ?mounting= or ?application= already set.
   const asked = new URLSearchParams(window.location.search);
   byId('q').value = asked.get('q') || '';
-  for (const name of ['type', 'mounting', 'application']) {
+  const askedType = [...form.elements.type].find((choice) => choice.value === asked.get('type'));
+  if (askedType) askedType.checked = true;
+  for (const name of ['mounting', 'application']) {
     const option = [...byId(name).options].find((choice) => choice.value === asked.get(name));
     if (option) option.selected = true;
   }
+
+  let view = 'photos';
+  const viewButtons = [...byId('view-switch').querySelectorAll('button')];
+  function show(name) {
+    view = name;
+    for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.view === name));
+  }
+  if (asked.get('view') === 'table') show('table');
+  for (const button of viewButtons) {
+    button.addEventListener('click', () => {
+      show(button.dataset.view);
+      update();
+    });
+  }
+  byId('view-switch').hidden = false;
 
   form.addEventListener('input', update);
   form.addEventListener('submit', (event) => event.preventDefault());

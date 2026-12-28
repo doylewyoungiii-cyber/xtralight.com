@@ -52,7 +52,7 @@
     const left = words.filter((word) => !about.includes(word));
     return product.files.filter((file) =>
       (!kind || file[0] === kind) &&
-      left.every((word) => file[1].toLowerCase().includes(word)));
+      left.every((word) => (file[1] + ' ' + (file[5] || '')).toLowerCase().includes(word)));
   }
 
   // For a full catalog number with no exact file: same series and lumen package.
@@ -63,6 +63,29 @@
     const output = parts.find((part) => /^\d{4,6}l$/.test(part));
     return product.files.filter((file) => (!kind || file[0] === kind) &&
       (file[0] !== 'ies' || !output || file[1].toLowerCase().includes(output)));
+  }
+
+  // IES files with what each one contains. Entries without figures, such as a ZIP, show a dash.
+  function iesTable(files) {
+    const table = element('table', '', 'ies-table');
+    const head = table.createTHead().insertRow();
+    for (const name of ['File', 'Lumens', 'Watts', 'lm/W', 'Color']) {
+      const cell = element('th', name);
+      cell.scope = 'col';
+      head.append(cell);
+    }
+    const body = table.createTBody();
+    for (const file of files) {
+      const [, , , lumens, watts, color] = file;
+      const row = body.insertRow();
+      const name = element('th');
+      name.scope = 'row';
+      name.append(fileLink(file));
+      row.append(name, ...[
+        lumens && format(lumens), watts, lumens && watts && Math.round(lumens / watts), color
+      ].map((value) => element('td', String(value || '\u2013'))));
+    }
+    return table;
   }
 
   function card(product, files, open) {
@@ -86,13 +109,14 @@
         item.append(fileLink(file));
         return item;
       }));
+      const content = kind === 'ies' && matching.some((file) => file[3]) ? iesTable(matching) : links;
       if (kind === 'ies' && matching.length > OPEN_LIMIT) {
         const details = element('details');
         details.open = open;
-        details.append(element('summary', plural(matching.length, 'file', 'files')), links);
+        details.append(element('summary', plural(matching.length, 'file', 'files')), content);
         value.append(details);
       } else {
-        value.append(links);
+        value.append(content);
       }
       line.append(element('dt', name), value);
       list.append(line);

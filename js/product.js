@@ -127,5 +127,25 @@ window.XtraLight = (function () {
     render();
   }
 
+  // The IES table on a product page: shows the files that contain every word typed.
+  const iesSearch = document.getElementById('ies-q');
+  if (iesSearch) {
+    const rows = [...document.querySelectorAll('#ies-table tbody tr')];
+    const count = document.getElementById('ies-count');
+    const plain = (text) => text.toLowerCase().replace(/,/g, '');
+    const filter = () => {
+      const words = plain(iesSearch.value).split(/\s+/).filter(Boolean);
+      for (const row of rows) {
+        const text = plain([...row.cells].map((cell) => cell.textContent).join(' '));
+        row.hidden = !words.every((word) => text.includes(word));
+      }
+      const shown = rows.filter((row) => !row.hidden).length;
+      count.textContent = shown + ' of ' + rows.length + ' files';
+    };
+    iesSearch.addEventListener('input', filter);
+    iesSearch.closest('.ies-find').hidden = false;
+    filter();
+  }
+
   return { format, polarPath, polarCurve, limitChoices, keepOne, cordCode, showCord, initSchedule };
 })();

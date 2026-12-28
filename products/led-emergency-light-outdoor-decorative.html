@@ -39,7 +39,7 @@
       <section class="page-section columns">
         <div>
           <h2>Specifications</h2>
-          <p class="intro">See the spec sheet for options and dimensions.</p>
+          <p class="intro">See the spec sheet for dimensions.</p>
         </div>
         <dl class="specs">
           <div><dt>Series</dt><dd>[CONFIRM SERIES CODE]</dd></div>
@@ -50,6 +50,34 @@
           <div><dt>BAA</dt><dd>[CONFIRM BAA STATUS]</dd></div>
           <div><dt>BABA</dt><dd>[CONFIRM BABA STATUS]</dd></div>
         </dl>
+      </section>
+
+      <section class="page-section">
+        <form class="configurator" id="configurator" data-series="EMX" data-limits="[]" autocomplete="off">
+          <h2>Build a catalog number</h2>
+          <fieldset name="housing" data-joiner="">
+            <legend>Housing</legend>
+            <div class="choices">
+              <label><input type="radio" name="housing" value="0044" checked><span>Dark bronze</span></label>
+              <label><input type="radio" name="housing" value="0029"><span>White</span></label>
+            </div>
+          </fieldset>
+          <ul class="hint">
+            <li>Both models have self-diagnostics. A cold weather option is available.</li>
+          </ul>
+          <div class="catalog">
+            <p class="caption">Catalog number</p>
+            <output id="catalog-number"></output>
+          </div>
+          <div class="button-row">
+            <button class="button" type="submit">Add to project schedule</button>
+            <a class="button button-outline" href="#rep">Contact your rep</a>
+          </div>
+          <div class="schedule" id="schedule" aria-live="polite" hidden>
+            <h3>Project schedule</h3>
+            <ul id="schedule-list"></ul>
+          </div>
+        </form>
       </section>
 
       <section class="page-section">
@@ -107,5 +135,7 @@
       </nav>
     </div>
   </footer>
+  <script src="../js/product.js"></script>
+  <script src="../js/product-page.js"></script>
 </body>
 </html>

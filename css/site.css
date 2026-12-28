@@ -8,9 +8,10 @@
   --gray-light: #d1d3d4;
   --gray-wash: #f1f1f2;
   /* Gotham is the brand typeface. Montserrat and Barlow Condensed stand in
-     until the Gotham web license is confirmed. */
-  --font: Gotham, Montserrat, Arial, sans-serif;
-  --font-condensed: "Gotham Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+     until the Gotham web license is confirmed. Do not list Gotham here before
+     then: a computer with only one weight installed shows every heading thin. */
+  --font: Montserrat, Arial, sans-serif;
+  --font-condensed: "Barlow Condensed", "Arial Narrow", sans-serif;
   --gutter: clamp(18px, 4vw, 48px);
 }
 
@@ -200,7 +201,9 @@ select#plot-picker { display: block; width: 100%; margin-block: 8px 20px; box-sh
 .product-table tbody th { width: 27%; padding-left: 0; }
 .product-table tbody th .caption { display: block; }
 .product-table .not-stated { color: var(--gray-dark); }
-.file-links { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.product-table .file-links { display: flex; flex-direction: column; margin: 0; }
+.product-table .file-links a { padding-block: 0 4px; white-space: nowrap; }
+.product-table thead th:first-child { padding-left: 0; }
 .no-results { padding: 32px 24px; background: var(--gray-wash); }
 [hidden] { display: none !important; }
 .product-list { padding-bottom: clamp(48px, 7vw, 88px); }

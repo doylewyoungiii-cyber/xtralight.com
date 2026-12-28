@@ -150,6 +150,9 @@ a:hover { color: var(--black); }
 .spec-groups { margin-top: 32px; }
 .spec-groups h3 { margin-bottom: 12px; }
 .hint { margin-top: 8px; font-size: 14px; }
+ul.hint { margin-block: 0; padding-left: 18px; }
+.plot-label { display: block; margin-top: 20px; font-size: 15px; font-weight: 700; }
+select#plot-picker { display: block; width: 100%; margin-block: 8px 20px; box-shadow: inset 0 0 0 1px var(--gray); }
 .no-plot { padding: 40px 24px; background: var(--gray-wash); }
 .rating { margin-top: 16px; padding-block: 10px; border-block: 2px solid var(--black); font-size: 18px; font-weight: 700; }
 .table-note { margin-top: 16px; }

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find an XtraLight rep by state or province | XtraLight</title>
+  <meta name="description" content="Find the XtraLight sales representative for your state or province.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&amp;family=Barlow+Condensed:wght@500&amp;display=swap">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="index.html"><img class="logo" src="images/logo.png" width="720" height="194" alt="XtraLight LED Lighting Solutions, home"></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="products/index.html">Products</a>
+        <a href="applications/index.html">Applications</a>
+        <a href="resources.html">Specifier Resources</a>
+        <a href="engineering.html">Engineering &amp; Testing</a>
+        <a href="projects.html">Projects</a>
+      </nav>
+      <a class="button" href="reps.html">Find a rep</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="page-intro">
+        <h1>Find your rep</h1>
+        <p class="product-intro">Reps help with product selection, layouts, samples and pricing.</p>
+      </section>
+
+      <section class="page-section columns">
+        <form class="rep-search" id="rep-search">
+          <label for="region">State or province</label>
+          <select id="region" name="region">
+              <option value="">Choose one</option>
+              <optgroup label="United States">
+                <option>Alabama</option>
+                <option>Alaska</option>
+                <option>Arizona</option>
+                <option>Arkansas</option>
+                <option>California</option>
+                <option>Colorado</option>
+                <option>Connecticut</option>
+                <option>Delaware</option>
+                <option>District of Columbia</option>
+                <option>Florida</option>
+                <option>Georgia</option>
+                <option>Hawaii</option>
+                <option>Idaho</option>
+                <option>Illinois</option>
+                <option>Indiana</option>
+                <option>Iowa</option>
+                <option>Kansas</option>
+                <option>Kentucky</option>
+                <option>Louisiana</option>
+                <option>Maine</option>
+                <option>Maryland</option>
+                <option>Massachusetts</option>
+                <option>Michigan</option>
+                <option>Minnesota</option>
+                <option>Mississippi</option>
+                <option>Missouri</option>
+                <option>Montana</option>
+                <option>Nebraska</option>
+                <option>Nevada</option>
+                <option>New Hampshire</option>
+                <option>New Jersey</option>
+                <option>New Mexico</option>
+                <option>New York</option>
+                <option>North Carolina</option>
+                <option>North Dakota</option>
+                <option>Ohio</option>
+                <option>Oklahoma</option>
+                <option>Oregon</option>
+                <option>Pennsylvania</option>
+                <option>Rhode Island</option>
+                <option>South Carolina</option>
+                <option>South Dakota</option>
+                <option>Tennessee</option>
+                <option>Texas</option>
+                <option>Utah</option>
+                <option>Vermont</option>
+                <option>Virginia</option>
+                <option>Washington</option>
+                <option>West Virginia</option>
+                <option>Wisconsin</option>
+                <option>Wyoming</option>
+              </optgroup>
+              <optgroup label="Canada">
+                <option>Alberta</option>
+                <option>British Columbia</option>
+                <option>Manitoba</option>
+                <option>New Brunswick</option>
+                <option>Newfoundland and Labrador</option>
+                <option>Nova Scotia</option>
+                <option>Ontario</option>
+                <option>Prince Edward Island</option>
+                <option>Quebec</option>
+                <option>Saskatchewan</option>
+              </optgroup>
+          </select>
+        </form>
+        <div>
+          <p id="rep-status" role="status">Choose a state or province to see who covers it.</p>
+          <div id="rep-results"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-brand">
+        <img class="logo" src="images/logo.png" width="720" height="194" alt="XtraLight LED Lighting Solutions">
+        <p class="tagline">Working Harder. <span>Lighting Smarter.®</span></p>
+      </div>
+      <address>8812 Frey Road<br>Houston, TX 77034<br><a href="tel:+17139439927">713-943-9927</a></address>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="company.html">Company</a>
+        <a href="company.html#careers">Careers</a>
+        <a href="https://blog.xtralight.com/">News</a>
+        <a href="warranty.html">Warranty</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/rep-data.js"></script>
+  <script src="js/reps.js"></script>
+</body>
+</html>

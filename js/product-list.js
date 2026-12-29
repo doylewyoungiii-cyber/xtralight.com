@@ -114,7 +114,7 @@
       ['Voltage', product.voltage ? product.voltage.join(', ').replaceAll('-', '\u2011') : NOT_STATED],
       ['Ambient', product.ambient ? product.ambient.map(temperature).join(' to ') + (product.ambientNote ? '. ' + product.ambientNote : '') : NOT_STATED],
       ['Ratings', product.ratings.join(', ') || NOT_STATED],
-      ['Buy American', [product.baa && 'BAA', product.baba && 'BABA'].filter(Boolean).join(', ') || NOT_STATED]
+      ['Buy American', [product.baa && 'BAA', product.baba && 'BABA'].filter(Boolean).join(', ') || (product.type === 'Exit and emergency' ? 'Not claimed' : NOT_STATED)]
     ].map(([label, value]) => {
       const cell = element('td', value, value === NOT_STATED ? 'not-stated' : '');
       cell.dataset.label = label;

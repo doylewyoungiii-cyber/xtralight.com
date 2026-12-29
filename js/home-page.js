@@ -70,3 +70,21 @@
       : 'products/index.html?q=' + encodeURIComponent(query);
   });
 })();
+
+/* Plant video: load the Vimeo player only when someone chooses to watch. Without scripts, the link opens Vimeo. */
+(function () {
+  'use strict';
+  const link = document.querySelector('.video-link');
+  if (!link) return;
+  link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    player.src = 'https://player.vimeo.com/video/' + link.dataset.video + '?badge=0&autoplay=1&autopause=0&player_id=0&app_id=58479';
+    player.title = 'Video: inside the XtraLight plant in Houston';
+    player.allow = 'autoplay; fullscreen; picture-in-picture';
+    player.allowFullscreen = true;
+    link.replaceWith(player);
+    player.focus();
+  });
+})();

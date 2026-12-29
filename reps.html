@@ -21,6 +21,11 @@
 </head>
 <body>
   <header class="site-header">
+    <div class="top-bar">
+      <p class="tagline">Working Harder. <span>Lighting Smarter.®</span></p>
+      <a class="compliance" href="https://www.xtralight.com/wp-content/uploads/2025/06/BAA-BABA-Brochure-2025-Final-2-updated-04-17-2025.pdf"><img width="162" height="47" src="images/baa-baba-compliant.svg" alt="BAA and BABA compliant products, catalog (PDF)"></a>
+      <a class="top-phone" href="tel:+17139439927">713-943-9927</a>
+    </div>
     <div class="wrap">
       <a href="index.html"><img class="logo" src="images/logo.png" width="720" height="194" alt="XtraLight LED Lighting Solutions, home"></a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
@@ -40,22 +45,22 @@
 
   <main>
     <section class="finder" id="finder" aria-labelledby="finder-title">
-      <div class="finder-search">
-        <h1 id="finder-title">Find your rep</h1>
-        <p>Enter where the project is. Reps help with product selection, layouts, samples and pricing.</p>
-        <form id="rep-search">
-          <div class="place">
-            <label for="place">ZIP code, city, county or state</label>
-            <div class="place-row">
-              <input class="field" id="place" type="text" placeholder="77002 or Houston" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="place-list" aria-describedby="place-help">
-              <button class="button" type="submit">Find</button>
+      <div class="finder-panel" id="finder-panel">
+        <div class="finder-search">
+          <h1 id="finder-title">Find your rep</h1>
+          <form id="rep-search">
+            <div class="place">
+              <label for="place">Where is the project?</label>
+              <div class="place-row">
+                <input class="field" id="place" type="text" placeholder="ZIP code, city, county or state" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="place-list" aria-describedby="place-help">
+                <button class="place-clear" id="place-clear" type="button" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+                <button class="place-find" type="submit" aria-label="Find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg></button>
+              </div>
+              <ul class="suggestions" id="place-list" role="listbox" aria-label="Places" hidden></ul>
             </div>
-            <ul class="suggestions" id="place-list" role="listbox" aria-label="Places" hidden></ul>
-          </div>
-          <p class="place-help" id="place-help" role="status"></p>
-          <div class="browse">
-            <div>
-              <label for="region">Or choose a state or province</label>
+            <p class="place-help" id="place-help" role="status"></p>
+            <div class="browse">
+              <label for="region">Or choose</label>
               <select id="region" name="region">
               <option value="">Choose one</option>
               <optgroup label="United States">
@@ -125,30 +130,25 @@
               </optgroup>
           </select>
             </div>
-            <button class="text-button" id="locate" type="button" hidden>Use my location</button>
-          </div>
-        </form>
-      </div>
-      <div class="finder-map" id="finder-map">
-        <div class="map-view">
-        <svg id="rep-map" viewBox="-12 -4 999 618" aria-hidden="true">
-          <defs>
-            <radialGradient id="lamp" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".12" stop-color="#bfe3fa"/><stop offset=".45" stop-color="#0079c1"/><stop offset="1" stop-color="#004f80"/></radialGradient>
-            <clipPath id="lamp-edge"><circle id="lamp-reach" r="0"/></clipPath>
-          </defs>
-          <g class="map-states"></g><g class="map-covered"></g><path class="map-lines"/>
-          <g class="map-lit" clip-path="url(#lamp-edge)"></g>
-          <g class="map-counties"></g><path class="map-hover"/><circle class="map-pin" visibility="hidden"/>
-        </svg>
-        <div class="map-tip" id="map-tip" hidden></div>
-        <button class="map-back" id="map-back" type="button" hidden>Show the whole map</button>
-        <p class="map-note" id="map-note">Pick a state. The darkest areas have no local rep yet.</p>
+          </form>
+        </div>
+        <div class="finder-result" id="finder-result">
+          <p class="visually-hidden" id="rep-status" role="status"></p>
+          <div id="rep-results" tabindex="-1"></div>
+          <noscript><p>The search needs JavaScript. Call XtraLight at <a href="tel:+17139439927">713-943-9927</a> and we will connect you with your rep.</p></noscript>
         </div>
       </div>
-      <div class="finder-result">
-        <p class="visually-hidden" id="rep-status" role="status"></p>
-        <div id="rep-results" tabindex="-1"></div>
-        <noscript><p>The search needs JavaScript. Call XtraLight at <a href="tel:+17139439927">713-943-9927</a> and we will connect you with your rep.</p></noscript>
+      <div class="finder-map" id="finder-map" tabindex="0" role="group" aria-label="Map of rep territories. Arrow keys move it, plus and minus zoom.">
+        <canvas id="rep-map" aria-hidden="true"></canvas>
+        <div class="map-pins" id="map-pins"></div>
+        <div class="map-tip" id="map-tip" hidden></div>
+        <button class="map-back" id="map-back" type="button" hidden>Show the whole map</button>
+        <div class="map-buttons">
+          <button id="locate" type="button" aria-label="Use my location" title="Use my location" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></button>
+          <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+          <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+        </div>
+        <p class="map-note"><span>No local rep yet</span> Map data: Natural Earth, US Census, GeoNames</p>
       </div>
     </section>
 
@@ -332,11 +332,13 @@
         <a href="company.html#careers">Careers</a>
         <a href="https://blog.xtralight.com/">News</a>
         <a href="warranty.html">Warranty</a>
+        <a href="https://www.xtralight.com/wp-content/uploads/2025/06/BAA-BABA-Brochure-2025-Final-2-updated-04-17-2025.pdf">BAA and BABA catalog</a>
       </nav>
     </div>
   </footer>
   <script src="js/rep-data.js"></script>
   <script src="js/rep-map.js"></script>
+  <script src="js/rep-base.js"></script>
   <script src="js/reps.js"></script>
   <script src="js/site.js"></script>
 </body>

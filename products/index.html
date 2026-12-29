@@ -20,6 +20,11 @@
 </head>
 <body>
   <header class="site-header">
+    <div class="top-bar">
+      <p class="tagline">Working Harder. <span>Lighting Smarter.®</span></p>
+      <a class="compliance" href="https://www.xtralight.com/wp-content/uploads/2025/06/BAA-BABA-Brochure-2025-Final-2-updated-04-17-2025.pdf"><img width="162" height="47" src="../images/baa-baba-compliant.svg" alt="BAA and BABA compliant products, catalog (PDF)"></a>
+      <a class="top-phone" href="tel:+17139439927">713-943-9927</a>
+    </div>
     <div class="wrap">
       <a href="../index.html"><img class="logo" src="../images/logo.png" width="720" height="194" alt="XtraLight LED Lighting Solutions, home"></a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
@@ -46,13 +51,24 @@
 
       <section class="product-list">
         <form class="filters" id="filters" autocomplete="off">
+          <fieldset>
+            <legend>Product type</legend>
+            <div class="choices type-choices">
+              <label class="all-types"><input type="radio" name="type" value="" checked><span><i><img src="../images/thumbs/round-high-bay.webp" width="480" height="360" alt=""><img src="../images/thumbs/led-exit-sign-emergency-combo.webp" width="480" height="360" alt=""><img src="../images/thumbs/viento-flood-large.webp" width="480" height="360" alt=""><img src="../images/thumbs/vapor-tight-linear.webp" width="480" height="360" alt=""></i><b>All types</b><small>Show every product</small><small class="type-count"></small></span></label>
+              <label><input type="radio" name="type" value="High bay"><span><i><img src="../images/thumbs/round-high-bay.webp" width="480" height="360" alt=""></i><b>High bay</b><small>High ceilings in plants and warehouses</small><small class="type-count"></small></span></label>
+              <label><input type="radio" name="type" value="Industrial and vapor tight"><span><i><img src="../images/thumbs/vapor-tight-linear.webp" width="480" height="360" alt=""></i><b>Industrial and vapor tight</b><small>Manufacturing, cold storage and washdown</small><small class="type-count"></small></span></label>
+              <label><input type="radio" name="type" value="Area, flood and wall"><span><i><img src="../images/thumbs/viento-flood-large.webp" width="480" height="360" alt=""></i><b>Area, flood and wall</b><small>Parking lots, paths and building walls</small><small class="type-count"></small></span></label>
+              <label><input type="radio" name="type" value="Garage and canopy"><span><i><img src="../images/thumbs/garage-light-luminaire.webp" width="480" height="360" alt=""></i><b>Garage and canopy</b><small>Parking garages and canopies</small><small class="type-count"></small></span></label>
+              <label><input type="radio" name="type" value="Recessed"><span><i><img src="../images/thumbs/architectural-recessed-troffer.webp" width="480" height="360" alt=""></i><b>Recessed</b><small>Set into the ceiling</small><small class="type-count"></small></span></label>
+              <label><input type="radio" name="type" value="Surface, suspended and cove"><span><i><img src="../images/thumbs/vesica-direct-indirect-suspended-led.webp" width="480" height="360" alt=""></i><b>Surface, suspended and cove</b><small>Mounted on, or hung from, the ceiling</small><small class="type-count"></small></span></label>
+              <label><input type="radio" name="type" value="Exit and emergency"><span><i><img src="../images/thumbs/led-exit-sign-emergency-combo.webp" width="480" height="360" alt=""></i><b>Exit and emergency</b><small>Exit signs and backup lights</small><small class="type-count"></small></span></label>
+              <label><input type="radio" name="type" value="Indoor retrofit kits"><span><i><img src="../images/thumbs/retrofit-kit-led-troffer-door.webp" width="480" height="360" alt=""></i><b>Indoor retrofit kits</b><small>LED upgrades for fixtures already in place</small><small class="type-count"></small></span></label>
+              <label><input type="radio" name="type" value="Horticulture"><span><i><img src="../images/thumbs/powergrove-led-canopy.webp" width="480" height="360" alt=""></i><b>Horticulture</b><small>For growing plants</small><small class="type-count"></small></span></label>
+            </div>
+          </fieldset>
           <div>
             <label for="q">Name or catalog number</label>
             <input class="field" id="q" name="q" type="search">
-          </div>
-          <div>
-            <label for="type">Product type</label>
-            <select class="field" id="type" name="type"><option value="">All types</option></select>
           </div>
           <div>
             <label for="mounting">Mounting</label>
@@ -88,89 +104,493 @@
               <label><input type="checkbox" name="need" value="revit"><span>Has Revit</span></label>
             </div>
           </fieldset>
+          <p class="filter-note"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/BAA-BABA-Brochure-2025-Final-2-updated-04-17-2025.pdf">BAA and BABA catalog (PDF)</a></p>
         </form>
         <noscript><p class="no-results">The filters need scripts turned on. Every product is listed below.</p></noscript>
         <div class="results-bar">
           <h2 id="result-count" role="status">66 products</h2>
           <button type="reset" form="filters">Clear filters</button>
+          <div class="view-switch" id="view-switch" role="group" aria-label="Show results as" hidden>
+            <button type="button" data-view="photos" aria-pressed="true">Photos</button>
+            <button type="button" data-view="table" aria-pressed="false">Table</button>
+          </div>
         </div>
         <p id="unknown-output" hidden></p>
         <p class="no-results" id="no-results" hidden>No product matches every filter. Remove one, or ask your rep about a custom version.</p>
+        <ul class="product-cards" id="results">
+            <li>
+              <a class="card-name" href="architectural-dual-recessed.html"><img src="../images/thumbs/architectural-dual-recessed.webp" width="480" height="360" alt="" loading="lazy">Architectural Dual Recessed</a>
+              <p class="caption">ADR, Recessed</p>
+              <p>2,500 to 20,000 lm</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Architectual-Dual-Recessed.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=architectural-dual-recessed">IES</a> <a href="../resources.html?kind=revit&amp;product=architectural-dual-recessed">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="architectural-recessed-troffer.html"><img src="../images/thumbs/architectural-recessed-troffer.webp" width="480" height="360" alt="" loading="lazy">Architectural Recessed Troffer</a>
+              <p class="caption">ART, Recessed</p>
+              <p>1,893 to 10,069 lm</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Architectural-Recessed-Troffer.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=architectural-recessed-troffer">IES</a> <a href="../resources.html?kind=revit&amp;product=architectural-recessed-troffer">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="citysaver-street-light.html"><img src="../images/thumbs/citysaver-street-light.webp" width="480" height="360" alt="" loading="lazy">CitySaver Street Light</a>
+              <p class="caption">CSR, Area, flood and wall</p>
+              <p>5,000 to 20,000 lm</p>
+              <p>Wet location, IP66</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/CitySaver-Street-Light.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=citysaver-street-light">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="garage-light-luminaire.html"><img src="../images/thumbs/garage-light-luminaire.webp" width="480" height="360" alt="" loading="lazy">Garage Light Luminaire</a>
+              <p class="caption">GLL, Garage and canopy</p>
+              <p>2,500 to 16,000 lm</p>
+              <p>Wet location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/08/Garage-Light-Luminare-UPLIGHT.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=garage-light-luminaire">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="guardian.html"><img src="../images/thumbs/guardian.webp" width="480" height="360" alt="" loading="lazy">Guardian</a>
+              <p class="caption">SLL, Area, flood and wall</p>
+              <p>50,000 to 100,000 lm</p>
+              <p>IP66</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/02/Guardian.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="high-ambient-strip.html"><img src="../images/thumbs/high-ambient-strip.webp" width="480" height="360" alt="" loading="lazy">High Ambient Strip</a>
+              <p class="caption">HAS, Industrial and vapor tight</p>
+              <p>1,325 to 14,265 lm</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/06/High-Ambient-Strip.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=high-ambient-strip">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="high-bay-recessed.html"><img src="../images/thumbs/high-bay-recessed.webp" width="480" height="360" alt="" loading="lazy">High Bay Recessed</a>
+              <p class="caption">LHR, High bay</p>
+              <p>10,000 to 19,500 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/High-Bay-Recessed.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=high-bay-recessed">IES</a> <a href="../resources.html?kind=revit&amp;product=high-bay-recessed">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="high-bay-recessed-flat-lens.html"><img src="../images/thumbs/high-bay-recessed-flat-lens.webp" width="480" height="360" alt="" loading="lazy">High Bay Recessed Flat Lens</a>
+              <p class="caption">LHF, High bay</p>
+              <p>10,000 to 19,500 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/High-Bay-Recessed-Flat-Lens.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=high-bay-recessed-flat-lens">IES</a> <a href="../resources.html?kind=revit&amp;product=high-bay-recessed-flat-lens">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="high-power-high-bay.html"><img src="../images/thumbs/high-power-high-bay.webp" width="480" height="360" alt="" loading="lazy">High Power High Bay</a>
+              <p class="caption">HPH, High bay</p>
+              <p>60,000 to 210,000 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/High-Power-High-Bay.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=high-power-high-bay">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="led-emergency-light-outdoor-decorative.html"><img src="../images/thumbs/led-emergency-light-outdoor-decorative.webp" width="480" height="360" alt="" loading="lazy">LED Emergency Light Outdoor Decorative</a>
+              <p class="caption">EMX0044, EMX0029, Exit and emergency</p>
+              <p>Output: see spec sheet</p>
+              <p>Wet location, UL Listed</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2017/06/LED-Emergency-Light-Outdoor-Decorative-29-44.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="led-emergency-light-self-diagnostic-testing.html"><img src="../images/thumbs/led-emergency-light-self-diagnostic-testing.webp" width="480" height="360" alt="" loading="lazy">LED Emergency Light Self Diagnostic Testing</a>
+              <p class="caption">EMX0030, EMX0036, Exit and emergency</p>
+              <p>Output: see spec sheet</p>
+              <p>Damp location, UL Listed</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2016/07/LED-Emergency-Light-Self-Diagnostic-Testing-30-36.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="led-exit-sign-aluminum-red-green.html"><img src="../images/thumbs/led-exit-sign-aluminum-red-green.webp" width="480" height="360" alt="" loading="lazy">LED Exit Sign Aluminum Red Green</a>
+              <p class="caption">EMX0038, EMX0039, Exit and emergency</p>
+              <p>Output: see spec sheet</p>
+              <p>Damp location, UL Listed</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2016/01/LED-Exit-Sign.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="led-exit-sign-edge-lit.html"><img src="../images/thumbs/led-exit-sign-edge-lit.webp" width="480" height="360" alt="" loading="lazy">LED Exit Sign Edge Lit</a>
+              <p class="caption">EMX0024, Exit and emergency</p>
+              <p>Output: see spec sheet</p>
+              <p>Damp location, UL Listed</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2016/10/LED-Exit-Sign-Edge-Lit-24.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="led-exit-sign-emergency-combo.html"><img src="../images/thumbs/led-exit-sign-emergency-combo.webp" width="480" height="360" alt="" loading="lazy">LED Exit Sign Emergency Combo</a>
+              <p class="caption">EMX0032, EMX0037, EMX0045, Exit and emergency</p>
+              <p>Output: see spec sheet</p>
+              <p>Damp location, UL Listed</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2016/07/LED-Exit-Sign-Emergency-Combo-32-37-45.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="led-exit-sign-emergency-light-bar-combo.html"><img src="../images/thumbs/led-exit-sign-emergency-light-bar-combo.webp" width="480" height="360" alt="" loading="lazy">LED Exit Sign Emergency Light Bar Combo</a>
+              <p class="caption">EMX0040, EMX0104, Exit and emergency</p>
+              <p>Output: see spec sheet</p>
+              <p>Wet location, UL Listed</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2017/06/LED-Exit-Sign-Emergency-Light-Bar-Combo-40-104.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="led-exit-sign-red-green.html"><img src="../images/thumbs/led-exit-sign-red-green.webp" width="480" height="360" alt="" loading="lazy">LED Exit Sign Red Green</a>
+              <p class="caption">EMX0003, EMX0002, Exit and emergency</p>
+              <p>Output: see spec sheet</p>
+              <p>Wet location, UL Listed</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2015/08/LED-Exit-Sign-Red-Green-02-03.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="linear-radial-strip.html"><img src="../images/thumbs/linear-radial-strip.webp" width="480" height="360" alt="" loading="lazy">Linear Radial Strip</a>
+              <p class="caption">LRS, Industrial and vapor tight</p>
+              <p>2,000 to 8,500 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/03/Linear-Radial-Strip.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=linear-radial-strip">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="linear-radial-wrap.html"><img src="../images/thumbs/linear-radial-wrap.webp" width="480" height="360" alt="" loading="lazy">Linear Radial Wrap</a>
+              <p class="caption">LRW, Surface, suspended and cove</p>
+              <p>2,000 to 9,500 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/04/Linear-Radial-Wrap.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=linear-radial-wrap">IES</a> <a href="../resources.html?kind=revit&amp;product=linear-radial-wrap">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="low-profile-recessed-troffer.html"><img src="../images/thumbs/low-profile-recessed-troffer.webp" width="480" height="360" alt="" loading="lazy">Low Profile Recessed Troffer</a>
+              <p class="caption">LPR, Recessed</p>
+              <p>2,000 to 8,500 lm</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/09/Low-Profile-Recessed-Troffer-88.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=low-profile-recessed-troffer">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="low-profile-recessed-troffer-selectable.html"><img src="../images/thumbs/low-profile-recessed-troffer-selectable.webp" width="480" height="360" alt="" loading="lazy">Low Profile Recessed Troffer Selectable</a>
+              <p class="caption">LPR, Recessed</p>
+              <p>3,019 to 10,632 lm</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/09/Low-Profile-Recessed-Troffer-Selectable.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=low-profile-recessed-troffer-selectable">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="opti-bay.html"><img src="../images/thumbs/opti-bay-high-bay-luminaire.webp" width="480" height="360" alt="" loading="lazy">Opti-Bay High Bay</a>
+              <p class="caption">OBL, High bay</p>
+              <p>13,000 to 50,000 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/03/Optibay-Luminare.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=opti-bay-high-bay-luminaire">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="opti-troffer-led.html"><img src="../images/thumbs/opti-troffer-led.webp" width="480" height="360" alt="" loading="lazy">Opti-Troffer</a>
+              <p class="caption">OPT, Recessed</p>
+              <p>2,000 to 6,000 lm</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/08/OPT-1.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=opti-troffer-led">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="powergrove-led-canopy.html"><img src="../images/thumbs/powergrove-led-canopy.webp" width="480" height="360" alt="" loading="lazy">PowerGrove LED Canopy</a>
+              <p class="caption">PGLC, Horticulture</p>
+              <p>1,200, 1,700 and 3,200 PPF packages</p>
+              <p>Wet location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/PowerGrove-LED-Canopy.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="recessed-architectural-linear.html"><img src="../images/thumbs/recessed-architectural-linear.webp" width="480" height="360" alt="" loading="lazy">Recessed Architectural Linear</a>
+              <p class="caption">RAL, Recessed</p>
+              <p>2,000 to 10,000 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/02/Recessed-Architectural-Linear.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=recessed-architectural-linear">IES</a> <a href="../resources.html?kind=revit&amp;product=recessed-architectural-linear">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="retrofit-kit-cover-led.html"><img src="../images/thumbs/retrofit-kit-cover-led.webp" width="480" height="360" alt="" loading="lazy">Retrofit Kit Cover LED</a>
+              <p class="caption">RCK, Indoor retrofit kits</p>
+              <p>Output: see spec sheet</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2019/01/Retrofit-Kit-Cover-LED.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="retrofit-kit-led-ballast-cover.html"><img src="../images/thumbs/retrofit-kit-led-ballast-cover.webp" width="480" height="360" alt="" loading="lazy">Retrofit Kit LED Ballast Cover</a>
+              <p class="caption">BCK, Indoor retrofit kits</p>
+              <p>Output: see spec sheet</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2018/09/Retrofit-Kit-LED-Ballast-Cover.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="retrofit-kit-led-troffer.html"><img src="../images/thumbs/retrofit-kit-led-troffer.webp" width="480" height="360" alt="" loading="lazy">Retrofit Kit LED Troffer</a>
+              <p class="caption">RTK, Indoor retrofit kits</p>
+              <p>2,000 to 6,000 lm</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2024/06/Retrofit-Troffer-Kit-1.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="retrofit-kit-led-troffer-door.html"><img src="../images/thumbs/retrofit-kit-led-troffer-door.webp" width="480" height="360" alt="" loading="lazy">Retrofit Kit LED Troffer Door</a>
+              <p class="caption">RTD, Indoor retrofit kits</p>
+              <p>2,500 to 4,250 lm</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/05/Retrofit-Troffer-Door-Selectable.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=retrofit-kit-led-troffer-door">IES</a> <a href="../resources.html?kind=revit&amp;product=retrofit-kit-led-troffer-door">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="retrofit-kit-radial-strip.html"><img src="../images/thumbs/retrofit-kit-radial-strip.webp" width="480" height="360" alt="" loading="lazy">Retrofit Kit Radial Strip</a>
+              <p class="caption">LRK, Indoor retrofit kits</p>
+              <p>2,000 to 8,500 lm</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Retrofit-Kit-Radial-Strip.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=retrofit-kit-radial-strip">IES</a> <a href="../resources.html?kind=revit&amp;product=retrofit-kit-radial-strip">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="retrofit-kit-strip-led.html"><img src="../images/thumbs/retrofit-kit-strip-led.webp" width="480" height="360" alt="" loading="lazy">Retrofit Kit Strip LED</a>
+              <p class="caption">RSK, Indoor retrofit kits</p>
+              <p>Output: see spec sheet</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2020/01/Retrofit-Strip-Kit-LED.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="retrofit-led-cover-kit-c.html"><img src="../images/thumbs/retrofit-led-cover-kit-c.webp" width="480" height="360" alt="" loading="lazy">Retrofit LED Cover Kit C</a>
+              <p class="caption">RCK, Indoor retrofit kits</p>
+              <p>Output: see spec sheet</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2020/01/Retrofit-Cover-Kit-Type-C.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="retrofit-troffer-kit-prismatic-led.html"><img src="../images/thumbs/retrofit-troffer-kit-prismatic-led.webp" width="480" height="360" alt="" loading="lazy">Retrofit Troffer Kit Prismatic LED</a>
+              <p class="caption">RTK, Indoor retrofit kits</p>
+              <p>Output: see spec sheet</p>
+              <p>Damp location, UL Listed</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2020/01/Retrofit-Troffer-Kit-Prismatic.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="round-high-bay.html"><img src="../images/thumbs/round-high-bay.webp" width="480" height="360" alt="" loading="lazy">Round High Bay</a>
+              <p class="caption">RHB, High bay</p>
+              <p>12,000 to 30,000 lm</p>
+              <p>Wet location, IP65</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/12/Round-High-Bay.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=round-high-bay">IES</a> <a href="../resources.html?kind=revit&amp;product=round-high-bay">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="round-high-bay-hazardous-location.html"><img src="../images/thumbs/round-high-bay-hazardous-location.webp" width="480" height="360" alt="" loading="lazy">Round High Bay Hazardous Location</a>
+              <p class="caption">RHB HL, High bay</p>
+              <p>12,000 to 30,000 lm</p>
+              <p>Class I, Div. 2, IP65</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Round-High-Bay-Hazardous-Location.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=round-high-bay-hazardous-location">IES</a> <a href="../resources.html?kind=revit&amp;product=round-high-bay-hazardous-location">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="slim-channel-led.html"><img src="../images/thumbs/slim-channel-led.webp" width="480" height="360" alt="" loading="lazy">Slim Channel LED</a>
+              <p class="caption">SCL, Surface, suspended and cove</p>
+              <p>2,000 to 9,500 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Slim-Channel-LED.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=slim-channel-led">IES</a> <a href="../resources.html?kind=revit&amp;product=slim-channel-led">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="slim-high-bay.html"><img src="../images/thumbs/slim-high-bay.webp" width="480" height="360" alt="" loading="lazy">Slim High Bay</a>
+              <p class="caption">SHB, High bay</p>
+              <p>10,000 to 70,000 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/08/Slim-High-Bay.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=slim-high-bay">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="slim-profile-strip.html"><img src="../images/thumbs/slim-profile-strip.webp" width="480" height="360" alt="" loading="lazy">Slim Profile Strip</a>
+              <p class="caption">SPS, Surface, suspended and cove</p>
+              <p>1,500 to 20,000 lm</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/07/Slim-Profile-Strip.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=slim-profile-strip">IES</a> <a href="../resources.html?kind=revit&amp;product=slim-profile-strip">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="slim-profile-strip-selectable.html"><img src="../images/thumbs/slim-profile-strip-selectable.webp" width="480" height="360" alt="" loading="lazy">Slim Profile Strip Selectable</a>
+              <p class="caption">SPS, Surface, suspended and cove</p>
+              <p>3,245 to 9,944 lm</p>
+              <p>Ratings: see spec sheet</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/09/Slim-Profile-Strip-Selectable.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=slim-profile-strip-selectable">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="stairwell-angle-wrap.html"><img src="../images/thumbs/stairwell-angle-wrap.webp" width="480" height="360" alt="" loading="lazy">Stairwell Angle Wrap</a>
+              <p class="caption">WAI, Surface, suspended and cove</p>
+              <p>2,000 to 9,000 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Stairwell-Angle-Wrap.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=stairwell-angle-wrap">IES</a> <a href="../resources.html?kind=revit&amp;product=stairwell-angle-wrap">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="troffer-recessed-led.html"><img src="../images/thumbs/troffer-recessed-led.webp" width="480" height="360" alt="" loading="lazy">Troffer Recessed LED</a>
+              <p class="caption">TRL, Recessed</p>
+              <p>4,000 to 16,000 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Troffer-Recessed-LED-1.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=troffer-recessed-led">IES</a> <a href="../resources.html?kind=revit&amp;product=troffer-recessed-led">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="troffer-recessed-led-selectable.html"><img src="../images/thumbs/troffer-recessed-led-selectable.webp" width="480" height="360" alt="" loading="lazy">Troffer Recessed LED Selectable</a>
+              <p class="caption">TRL, Recessed</p>
+              <p>3,433 to 10,718 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/09/Troffer-Recessed-LED-Selectable-16.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=troffer-recessed-led-selectable">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vapor-tight-co-extruded.html"><img src="../images/thumbs/vapor-tight-co-extruded.webp" width="480" height="360" alt="" loading="lazy">Vapor Tight Co-Extruded</a>
+              <p class="caption">VTC, Industrial and vapor tight</p>
+              <p>2,000 to 10,000 lm</p>
+              <p>Wet location, IP66, NSF listed components</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/08/Vapor-Tight-Co-Extruded.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-co-extruded">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vapor-tight-high-bay.html"><img src="../images/thumbs/vapor-tight-high-bay.webp" width="480" height="360" alt="" loading="lazy">Vapor Tight High Bay</a>
+              <p class="caption">VTH, Industrial and vapor tight</p>
+              <p>9,000 to 30,000 lm</p>
+              <p>Wet location, IP67, NEMA 4X, NSF Listed</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/08/Vapor-Tight-High-Bay.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-high-bay">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="hazardous-location.html"><img src="../images/thumbs/vapor-tight-high-bay-hazardous-location.webp" width="480" height="360" alt="" loading="lazy">Vapor Tight High Bay Hazardous Location</a>
+              <p class="caption">VTH HL, Industrial and vapor tight</p>
+              <p>9,000 to 18,000 lm</p>
+              <p>Class I, Div. 2, Wet location, IP67, NEMA 4X, NSF listed components</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Vapor-Tight-High-Bay-Hazardous-Location.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-high-bay-hazardous-location">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vapor-tight-high-bay-wildlife-friendly.html"><img src="../images/thumbs/vapor-tight-high-bay-wildlife-friendly.webp" width="480" height="360" alt="" loading="lazy">Vapor Tight High Bay Wildlife Friendly</a>
+              <p class="caption">VTH WL, Industrial and vapor tight</p>
+              <p>3,634 to 14,578 lm</p>
+              <p>Wildlife, Wet location, IP67, NEMA 4X, NSF listed components</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Vapor-Tight-High-Bay-Wildlife.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-high-bay-wildlife-friendly">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vapor-tight-linear.html"><img src="../images/thumbs/vapor-tight-linear.webp" width="480" height="360" alt="" loading="lazy">Vapor Tight Linear</a>
+              <p class="caption">VTE, Industrial and vapor tight</p>
+              <p>2,000 to 12,000 lm</p>
+              <p>Wet location, IP67, NEMA 4X, NSF Listed, IK10 optional</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/02/Vapor-Tight-Linear.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-linear">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="hazardous-location.html"><img src="../images/thumbs/vapor-tight-linear-hazardous-location.webp" width="480" height="360" alt="" loading="lazy">Vapor Tight Linear Hazardous Location</a>
+              <p class="caption">VTE HL, Industrial and vapor tight</p>
+              <p>2,000 to 8,500 lm</p>
+              <p>Class I, Div. 2, Wet location, IP67, NEMA 4X, NSF listed components</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/06/Vapor-Tight-Linear-Hazardous-Location.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-linear-hazardous-location">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vapor-tight-linear-selectable.html"><img src="../images/thumbs/vapor-tight-linear-selectable.webp" width="480" height="360" alt="" loading="lazy">Vapor Tight Linear Selectable</a>
+              <p class="caption">VTE, Industrial and vapor tight</p>
+              <p>3,514 to 12,070 lm</p>
+              <p>Wet location, IP67, NEMA 4X, NSF listed components</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/11/Vapor-Tight-Linear-Selectable.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-linear-selectable">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vapor-tight-linear-wildlife-friendly.html"><img src="../images/thumbs/vapor-tight-linear-wildlife-friendly.webp" width="480" height="360" alt="" loading="lazy">Vapor Tight Linear Wildlife Friendly</a>
+              <p class="caption">VTE WL, Industrial and vapor tight</p>
+              <p>587 to 2,396 lm</p>
+              <p>Wildlife, Wet location, IP67, NEMA 4X, NSF listed components</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Vapor-Tight-Linear-Wildlife.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-linear-wildlife-friendly">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vapor-tight-round.html"><img src="../images/thumbs/vapor-tight-round.webp" width="480" height="360" alt="" loading="lazy">Vapor Tight Round</a>
+              <p class="caption">VTR, Industrial and vapor tight</p>
+              <p>5,000 to 25,000 lm</p>
+              <p>Wet location, IP67, IK10</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Vapor-Tight-Round.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-round">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vapor-tight-round-food-grade.html"><img src="../images/thumbs/vapor-tight-round-food-grade.webp" width="480" height="360" alt="" loading="lazy">Vapor Tight Round Food Grade</a>
+              <p class="caption">VTRF, Industrial and vapor tight</p>
+              <p>5,000 to 25,000 lm</p>
+              <p>Wet location, IP67, IK10</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Vapor-Tight-Round-Food-Grade.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-round-food-grade">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vapor-tight-slim-linear.html"><img src="../images/thumbs/vapor-tight-slim-linear.webp" width="480" height="360" alt="" loading="lazy">Vapor Tight Slim Linear</a>
+              <p class="caption">VTS, Industrial and vapor tight</p>
+              <p>3,500 to 5,500 lm</p>
+              <p>Wet location, IP67, NEMA 4X, NSF listed components</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/08/Vapor-Tight-Slim-Linear.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-slim-linear">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vapor-tight-tube.html"><img src="../images/thumbs/vapor-tight-tube.webp" width="480" height="360" alt="" loading="lazy">Vapor Tight Tube</a>
+              <p class="caption">VTT, Industrial and vapor tight</p>
+              <p>2,000 to 8,000 lm</p>
+              <p>Wet location, IP69, NEMA 4X, NSF rated enclosure</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/12/Vapor-Tight-Tube.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-tube">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vesica-direct-indirect-suspended-led.html"><img src="../images/thumbs/vesica-direct-indirect-suspended-led.webp" width="480" height="360" alt="" loading="lazy">Vesica Direct Indirect Suspended LED</a>
+              <p class="caption">VES, Surface, suspended and cove</p>
+              <p>4,000 to 20,000 lm</p>
+              <p>Damp location</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/03/Vesica.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vesica-direct-indirect-suspended-led">IES</a> <a href="../resources.html?kind=revit&amp;product=vesica-direct-indirect-suspended-led">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="viento-area-luminaire.html"><img src="../images/thumbs/viento-area-luminaire.webp" width="480" height="360" alt="" loading="lazy">Viento Area Luminaire</a>
+              <p class="caption">VNT, Area, flood and wall</p>
+              <p>5,000 to 65,000 lm</p>
+              <p>Wet location, IP66</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/10/Viento-Area-Luminare-SP.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-area-luminaire">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="viento-area-site-led-luminaire-wildlife-lighting.html"><img src="../images/thumbs/viento-area-site-led-luminaire-wildlife-lighting.webp" width="480" height="360" alt="" loading="lazy">Viento Area Wildlife Lighting</a>
+              <p class="caption">VNT, Area, flood and wall</p>
+              <p>4,000 to 30,000 lm</p>
+              <p>Wet location, Wildlife, IP66</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/07/Viento-Area-site-Wildlife.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-area-site-led-luminaire-wildlife-lighting">IES</a> <a href="../resources.html?kind=revit&amp;product=viento-area-site-led-luminaire-wildlife-lighting">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="viento-flood-large.html"><img src="../images/thumbs/viento-flood-large.webp" width="480" height="360" alt="" loading="lazy">Viento Flood Large</a>
+              <p class="caption">VNFL, Area, flood and wall</p>
+              <p>13,200 to 37,300 lm</p>
+              <p>Wet location, IP66</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Viento-Flood-Large.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-flood-large">IES</a> <a href="../resources.html?kind=revit&amp;product=viento-flood-large">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="hazardous-location.html"><img src="../images/thumbs/viento-flood-large-hazardous-location.webp" width="480" height="360" alt="" loading="lazy">Viento Flood Large Hazardous Location</a>
+              <p class="caption">VNFL HL, Area, flood and wall</p>
+              <p>13,200 to 37,300 lm</p>
+              <p>Class I, Div. 2, Wet location, IP66</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/05/Viento-Flood-Large-Hazardous-Location.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-flood-large-hazardous-location">IES</a> <a href="../resources.html?kind=revit&amp;product=viento-flood-large-hazardous-location">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="viento-flood-small.html"><img src="../images/thumbs/viento-flood-small.webp" width="480" height="360" alt="" loading="lazy">Viento Flood Small</a>
+              <p class="caption">VNFS, Area, flood and wall</p>
+              <p>5,781 to 12,775 lm</p>
+              <p>Wet location, IP66</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Viento-Flood-Small.pdf">Spec sheet</a> <a href="../resources.html?kind=revit&amp;product=viento-flood-small">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="hazardous-location.html"><img src="../images/thumbs/viento-flood-small-hazardous-location.webp" width="480" height="360" alt="" loading="lazy">Viento Flood Small Hazardous Location</a>
+              <p class="caption">VNFS HL, Area, flood and wall</p>
+              <p>5,800 to 12,800 lm</p>
+              <p>Class I, Div. 2, Wet location, IP66</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Viento-Flood-Small-Hazardous-Location.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-flood-small-hazardous-location">IES</a> <a href="../resources.html?kind=revit&amp;product=viento-flood-small-hazardous-location">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="viento-led-bollard.html"><img src="../images/thumbs/viento-led-bollard.webp" width="480" height="360" alt="" loading="lazy">Viento LED Bollard</a>
+              <p class="caption">VLB, Area, flood and wall</p>
+              <p>500 to 2,500 lm</p>
+              <p>Wet location, IP66</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/12/Bollard-Outdoor-Luminare_VLB_11-20-13.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-led-bollard">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="viento-wall-pack.html"><img src="../images/thumbs/viento-wall-pack.webp" width="480" height="360" alt="" loading="lazy">Viento Wall Pack</a>
+              <p class="caption">VNTW, Area, flood and wall</p>
+              <p>3,000 to 15,000 lm</p>
+              <p>Wet location, IP66</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Viento-Wall-Pack-Gen-2.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-wall-pack">IES</a> <a href="../resources.html?kind=revit&amp;product=viento-wall-pack">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="viento-wall-pack-led-wildlife-lighting.html"><img src="../images/thumbs/viento-wall-pack-led-wildlife-lighting.webp" width="480" height="360" alt="" loading="lazy">Viento Wall Pack Wildlife Lighting</a>
+              <p class="caption">VNTW, Area, flood and wall</p>
+              <p>554 to 1,325 lm</p>
+              <p>Wet location, Wildlife, IP65</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/08/Viento-Wall-Pack-Wildlife.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-wall-pack-led-wildlife-lighting">IES</a> <a href="../resources.html?kind=revit&amp;product=viento-wall-pack-led-wildlife-lighting">Revit</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vigor-vandal-resistant-troffer.html"><img src="../images/thumbs/vigor-vandal-resistant-troffer.webp" width="480" height="360" alt="" loading="lazy">VIGOR Vandal Resistant Troffer</a>
+              <p class="caption">VVRT, Recessed</p>
+              <p>2,000 to 14,000 lm</p>
+              <p>IK10 with flat lens</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/09/VIGOR-Vandal-Resistant-Troffer_091526_Update.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vigor-vandal-resistant-troffer">IES</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="vigor-vandal-resistant-wrap.html"><img src="../images/thumbs/vigor-vandal-resistant-wrap.webp" width="480" height="360" alt="" loading="lazy">VIGOR Vandal Resistant Wrap</a>
+              <p class="caption">VVRW, Surface, suspended and cove</p>
+              <p>4,000 to 10,000 lm</p>
+              <p>Damp location, IK10</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/VIGOR-Vandal-Resistant-Wrap.pdf">Spec sheet</a></p>
+            </li>
+            <li>
+              <a class="card-name" href="wash-down-luminaire.html"><img src="../images/thumbs/wash-down-luminaire.webp" width="480" height="360" alt="" loading="lazy">Wash Down Luminaire</a>
+              <p class="caption">WDL, High bay</p>
+              <p>13,000 to 27,000 lm</p>
+              <p>Wet location, IP69K, NSF Listed, splash and non-food zones</p>
+              <p class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/11/Wash-Down-Luminaire.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=wash-down-luminaire">IES</a> <a href="../resources.html?kind=revit&amp;product=wash-down-luminaire">Revit</a></p>
+            </li>
+        </ul>
+        <div id="table-view" hidden>
         <p class="caption scroll-hint">Scroll the table sideways to compare.</p>
         <div class="table-scroll pinned" tabindex="0" role="region" aria-label="Products">
-        <table class="product-table" id="results-table">
+        <table class="product-table">
           <thead>
             <tr><th scope="col">Product</th><th scope="col">Output</th><th scope="col">Voltage</th><th scope="col">Ambient</th><th scope="col">Ratings</th><th scope="col">Buy American</th><th scope="col">Files</th></tr>
           </thead>
-          <tbody id="results">
-            <tr><th scope="row"><a href="architectural-dual-recessed.html">Architectural Dual Recessed</a><span class="caption">ADR, Recessed</span></th><td data-label="Output">2,500 to 20,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Architectual-Dual-Recessed.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=architectural-dual-recessed">IES</a> <a href="../resources.html?kind=revit&amp;product=architectural-dual-recessed">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="architectural-recessed-troffer.html">Architectural Recessed Troffer</a><span class="caption">ART, Recessed</span></th><td data-label="Output">1,893 to 10,069 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Architectural-Recessed-Troffer.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=architectural-recessed-troffer">IES</a> <a href="../resources.html?kind=revit&amp;product=architectural-recessed-troffer">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="citysaver-street-light.html">CitySaver Street Light</a><span class="caption">CSR, Area, flood and wall</span></th><td data-label="Output">5,000 to 20,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +50°C</td><td data-label="Ratings">Wet location, IP66</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/CitySaver-Street-Light.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=citysaver-street-light">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="garage-light-luminaire.html">Garage Light Luminaire</a><span class="caption">GLL, Garage and canopy</span></th><td data-label="Output">2,500 to 16,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +50°C. 16,000 lm package: +40°C maximum</td><td data-label="Ratings">Wet location</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/08/Garage-Light-Luminare-UPLIGHT.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=garage-light-luminaire">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="guardian.html">Guardian</a><span class="caption">SLL, Area, flood and wall</span></th><td data-label="Output">50,000 to 100,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">IP66</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/02/Guardian.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="high-ambient-strip.html">High Ambient Strip</a><span class="caption">HAS, Industrial and vapor tight</span></th><td data-label="Output">1,325 to 14,265 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +70°C. Remote driver. +50°C maximum with integral driver</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/06/High-Ambient-Strip.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=high-ambient-strip">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="high-bay-recessed.html">High Bay Recessed</a><span class="caption">LHR, High bay</span></th><td data-label="Output">10,000 to 19,500 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/High-Bay-Recessed.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=high-bay-recessed">IES</a> <a href="../resources.html?kind=revit&amp;product=high-bay-recessed">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="high-bay-recessed-flat-lens.html">High Bay Recessed Flat Lens</a><span class="caption">LHF, High bay</span></th><td data-label="Output">10,000 to 19,500 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/High-Bay-Recessed-Flat-Lens.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=high-bay-recessed-flat-lens">IES</a> <a href="../resources.html?kind=revit&amp;product=high-bay-recessed-flat-lens">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="high-power-high-bay.html">High Power High Bay</a><span class="caption">HPH, High bay</span></th><td data-label="Output">60,000 to 210,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/High-Power-High-Bay.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=high-power-high-bay">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="led-emergency-light-outdoor-decorative.html">LED Emergency Light Outdoor Decorative</a><span class="caption">EMX0044, EMX0029, Exit and emergency</span></th><td data-label="Output">See spec sheet</td><td data-label="Voltage">120/277V</td><td data-label="Ambient">0°C to +50°C</td><td data-label="Ratings">Wet location, UL Listed</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2017/06/LED-Emergency-Light-Outdoor-Decorative-29-44.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="led-emergency-light-self-diagnostic-testing.html">LED Emergency Light Self Diagnostic Testing</a><span class="caption">EMX0030, EMX0036, Exit and emergency</span></th><td data-label="Output">See spec sheet</td><td data-label="Voltage">120/277V</td><td data-label="Ambient">0°C to +50°C</td><td data-label="Ratings">Damp location, UL Listed</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2016/07/LED-Emergency-Light-Self-Diagnostic-Testing-30-36.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="led-exit-sign-aluminum-red-green.html">LED Exit Sign Aluminum Red Green</a><span class="caption">EMX0038, EMX0039, Exit and emergency</span></th><td data-label="Output">See spec sheet</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">0°C to +50°C</td><td data-label="Ratings">Damp location, UL Listed</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2016/01/LED-Exit-Sign.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="led-exit-sign-edge-lit.html">LED Exit Sign Edge Lit</a><span class="caption">EMX0024, Exit and emergency</span></th><td data-label="Output">See spec sheet</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">0°C to +50°C</td><td data-label="Ratings">Damp location, UL Listed</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2016/10/LED-Exit-Sign-Edge-Lit-24.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="led-exit-sign-emergency-combo.html">LED Exit Sign Emergency Combo</a><span class="caption">EMX0032, EMX0037, EMX0045, Exit and emergency</span></th><td data-label="Output">See spec sheet</td><td data-label="Voltage">120/277V</td><td data-label="Ambient">0°C to +40°C</td><td data-label="Ratings">Damp location, UL Listed</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2016/07/LED-Exit-Sign-Emergency-Combo-32-37-45.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="led-exit-sign-emergency-light-bar-combo.html">LED Exit Sign Emergency Light Bar Combo</a><span class="caption">EMX0040, EMX0104, Exit and emergency</span></th><td data-label="Output">See spec sheet</td><td data-label="Voltage">120/277V</td><td data-label="Ambient">0°C to +50°C</td><td data-label="Ratings">Wet location, UL Listed</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2017/06/LED-Exit-Sign-Emergency-Light-Bar-Combo-40-104.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="led-exit-sign-red-green.html">LED Exit Sign Red Green</a><span class="caption">EMX0003, EMX0002, Exit and emergency</span></th><td data-label="Output">See spec sheet</td><td data-label="Voltage">120/277V</td><td data-label="Ambient">0°C to +50°C</td><td data-label="Ratings">Wet location, UL Listed</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2015/08/LED-Exit-Sign-Red-Green-02-03.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="linear-radial-strip.html">Linear Radial Strip</a><span class="caption">LRS, Industrial and vapor tight</span></th><td data-label="Output">2,000 to 8,500 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/03/Linear-Radial-Strip.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=linear-radial-strip">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="linear-radial-wrap.html">Linear Radial Wrap</a><span class="caption">LRW, Surface, suspended and cove</span></th><td data-label="Output">2,000 to 9,500 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-30°C to +40°C. Some models only</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/04/Linear-Radial-Wrap.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=linear-radial-wrap">IES</a> <a href="../resources.html?kind=revit&amp;product=linear-radial-wrap">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="low-profile-recessed-troffer.html">Low Profile Recessed Troffer</a><span class="caption">LPR, Recessed</span></th><td data-label="Output">2,000 to 8,500 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/09/Low-Profile-Recessed-Troffer-88.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=low-profile-recessed-troffer">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="low-profile-recessed-troffer-selectable.html">Low Profile Recessed Troffer Selectable</a><span class="caption">LPR, Recessed</span></th><td data-label="Output">3,019 to 10,632 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/09/Low-Profile-Recessed-Troffer-Selectable.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=low-profile-recessed-troffer-selectable">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="opti-bay.html">Opti-Bay High Bay</a><span class="caption">OBL, High bay</span></th><td data-label="Output">13,000 to 50,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +50°C</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/03/Optibay-Luminare.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=opti-bay-high-bay-luminaire">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="opti-troffer-led.html">Opti-Troffer</a><span class="caption">OPT, Recessed</span></th><td data-label="Output">2,000 to 6,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/08/OPT-1.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=opti-troffer-led">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="powergrove-led-canopy.html">PowerGrove LED Canopy</a><span class="caption">PGLC, Horticulture</span></th><td data-label="Output">1,200, 1,700 and 3,200 PPF packages</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +35°C</td><td data-label="Ratings">Wet location</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/PowerGrove-LED-Canopy.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="recessed-architectural-linear.html">Recessed Architectural Linear</a><span class="caption">RAL, Recessed</span></th><td data-label="Output">2,000 to 10,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/02/Recessed-Architectural-Linear.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=recessed-architectural-linear">IES</a> <a href="../resources.html?kind=revit&amp;product=recessed-architectural-linear">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="retrofit-kit-cover-led.html">Retrofit Kit Cover LED</a><span class="caption">RCK, Indoor retrofit kits</span></th><td data-label="Output">See spec sheet</td><td data-label="Voltage">See spec sheet</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2019/01/Retrofit-Kit-Cover-LED.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="retrofit-kit-led-ballast-cover.html">Retrofit Kit LED Ballast Cover</a><span class="caption">BCK, Indoor retrofit kits</span></th><td data-label="Output">See spec sheet</td><td data-label="Voltage">See spec sheet</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2018/09/Retrofit-Kit-LED-Ballast-Cover.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="retrofit-kit-led-troffer.html">Retrofit Kit LED Troffer</a><span class="caption">RTK, Indoor retrofit kits</span></th><td data-label="Output">2,000 to 6,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2024/06/Retrofit-Troffer-Kit-1.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="retrofit-kit-led-troffer-door.html">Retrofit Kit LED Troffer Door</a><span class="caption">RTD, Indoor retrofit kits</span></th><td data-label="Output">2,500 to 4,250 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/05/Retrofit-Troffer-Door-Selectable.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=retrofit-kit-led-troffer-door">IES</a> <a href="../resources.html?kind=revit&amp;product=retrofit-kit-led-troffer-door">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="retrofit-kit-radial-strip.html">Retrofit Kit Radial Strip</a><span class="caption">LRK, Indoor retrofit kits</span></th><td data-label="Output">2,000 to 8,500 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Retrofit-Kit-Radial-Strip.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=retrofit-kit-radial-strip">IES</a> <a href="../resources.html?kind=revit&amp;product=retrofit-kit-radial-strip">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="retrofit-kit-strip-led.html">Retrofit Kit Strip LED</a><span class="caption">RSK, Indoor retrofit kits</span></th><td data-label="Output">See spec sheet</td><td data-label="Voltage">See spec sheet</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2020/01/Retrofit-Strip-Kit-LED.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="retrofit-led-cover-kit-c.html">Retrofit LED Cover Kit C</a><span class="caption">RCK, Indoor retrofit kits</span></th><td data-label="Output">See spec sheet</td><td data-label="Voltage">See spec sheet</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2020/01/Retrofit-Cover-Kit-Type-C.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="retrofit-troffer-kit-prismatic-led.html">Retrofit Troffer Kit Prismatic LED</a><span class="caption">RTK, Indoor retrofit kits</span></th><td data-label="Output">See spec sheet</td><td data-label="Voltage">See spec sheet</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">Damp location, UL Listed</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2020/01/Retrofit-Troffer-Kit-Prismatic.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="round-high-bay.html">Round High Bay</a><span class="caption">RHB, High bay</span></th><td data-label="Output">12,000 to 30,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +40°C. 12,000 lm package: +45°C maximum</td><td data-label="Ratings">Wet location, IP65</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/12/Round-High-Bay.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=round-high-bay">IES</a> <a href="../resources.html?kind=revit&amp;product=round-high-bay">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="round-high-bay-hazardous-location.html">Round High Bay Hazardous Location</a><span class="caption">RHB HL, High bay</span></th><td data-label="Output">12,000 to 30,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Class I, Div. 2, IP65</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Round-High-Bay-Hazardous-Location.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=round-high-bay-hazardous-location">IES</a> <a href="../resources.html?kind=revit&amp;product=round-high-bay-hazardous-location">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="slim-channel-led.html">Slim Channel LED</a><span class="caption">SCL, Surface, suspended and cove</span></th><td data-label="Output">2,000 to 9,500 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Slim-Channel-LED.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=slim-channel-led">IES</a> <a href="../resources.html?kind=revit&amp;product=slim-channel-led">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="slim-high-bay.html">Slim High Bay</a><span class="caption">SHB, High bay</span></th><td data-label="Output">10,000 to 70,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +40°C. +50°C with no lens or optic (NOL), or with the HE option</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/08/Slim-High-Bay.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=slim-high-bay">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="slim-profile-strip.html">Slim Profile Strip</a><span class="caption">SPS, Surface, suspended and cove</span></th><td data-label="Output">1,500 to 20,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +50°C. 4 ft 10,000 lm and 8 ft 20,000 lm: +40°C maximum</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/07/Slim-Profile-Strip.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=slim-profile-strip">IES</a> <a href="../resources.html?kind=revit&amp;product=slim-profile-strip">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="slim-profile-strip-selectable.html">Slim Profile Strip Selectable</a><span class="caption">SPS, Surface, suspended and cove</span></th><td data-label="Output">3,245 to 9,944 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">See spec sheet</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/09/Slim-Profile-Strip-Selectable.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=slim-profile-strip-selectable">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="stairwell-angle-wrap.html">Stairwell Angle Wrap</a><span class="caption">WAI, Surface, suspended and cove</span></th><td data-label="Output">2,000 to 9,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-30°C to +30°C. Some models to +40°C</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Stairwell-Angle-Wrap.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=stairwell-angle-wrap">IES</a> <a href="../resources.html?kind=revit&amp;product=stairwell-angle-wrap">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="troffer-recessed-led.html">Troffer Recessed LED</a><span class="caption">TRL, Recessed</span></th><td data-label="Output">4,000 to 16,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Troffer-Recessed-LED-1.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=troffer-recessed-led">IES</a> <a href="../resources.html?kind=revit&amp;product=troffer-recessed-led">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="troffer-recessed-led-selectable.html">Troffer Recessed LED Selectable</a><span class="caption">TRL, Recessed</span></th><td data-label="Output">3,433 to 10,718 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/09/Troffer-Recessed-LED-Selectable-16.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=troffer-recessed-led-selectable">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="vapor-tight-co-extruded.html">Vapor Tight Co-Extruded</a><span class="caption">VTC, Industrial and vapor tight</span></th><td data-label="Output">2,000 to 10,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Wet location, IP66, NSF listed components</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/08/Vapor-Tight-Co-Extruded.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-co-extruded">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="vapor-tight-high-bay.html">Vapor Tight High Bay</a><span class="caption">VTH, Industrial and vapor tight</span></th><td data-label="Output">9,000 to 30,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +50°C. 25,000 and 30,000 lm packages: +40°C maximum</td><td data-label="Ratings">Wet location, IP67, NEMA 4X, NSF Listed</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/08/Vapor-Tight-High-Bay.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-high-bay">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="hazardous-location.html">Vapor Tight High Bay Hazardous Location</a><span class="caption">VTH HL, Industrial and vapor tight</span></th><td data-label="Output">9,000 to 18,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Class I, Div. 2, Wet location, IP67, NEMA 4X, NSF listed components</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Vapor-Tight-High-Bay-Hazardous-Location.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-high-bay-hazardous-location">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="vapor-tight-high-bay-wildlife-friendly.html">Vapor Tight High Bay Wildlife Friendly</a><span class="caption">VTH WL, Industrial and vapor tight</span></th><td data-label="Output">3,634 to 14,578 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Wildlife, Wet location, IP67, NEMA 4X, NSF listed components</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Vapor-Tight-High-Bay-Wildlife.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-high-bay-wildlife-friendly">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="vapor-tight-linear.html">Vapor Tight Linear</a><span class="caption">VTE, Industrial and vapor tight</span></th><td data-label="Output">2,000 to 12,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +50°C. By package: +40°C for 4 ft 10,000 and 12,000 lm, and +60°C for some lower packages. See the spec sheet</td><td data-label="Ratings">Wet location, IP67, NEMA 4X, NSF Listed, IK10 optional</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/02/Vapor-Tight-Linear.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-linear">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="hazardous-location.html">Vapor Tight Linear Hazardous Location</a><span class="caption">VTE HL, Industrial and vapor tight</span></th><td data-label="Output">2,000 to 8,500 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Class I, Div. 2, Wet location, IP67, NEMA 4X, NSF listed components</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/06/Vapor-Tight-Linear-Hazardous-Location.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-linear-hazardous-location">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="vapor-tight-linear-selectable.html">Vapor Tight Linear Selectable</a><span class="caption">VTE, Industrial and vapor tight</span></th><td data-label="Output">3,514 to 12,070 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Wet location, IP67, NEMA 4X, NSF listed components</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/11/Vapor-Tight-Linear-Selectable.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-linear-selectable">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="vapor-tight-linear-wildlife-friendly.html">Vapor Tight Linear Wildlife Friendly</a><span class="caption">VTE WL, Industrial and vapor tight</span></th><td data-label="Output">587 to 2,396 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">Wildlife, Wet location, IP67, NEMA 4X, NSF listed components</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Vapor-Tight-Linear-Wildlife.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-linear-wildlife-friendly">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="vapor-tight-round.html">Vapor Tight Round</a><span class="caption">VTR, Industrial and vapor tight</span></th><td data-label="Output">5,000 to 25,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-30°C to +50°C. With remote driver. Integral driver: +40°C to 15,000 lm, +35°C at 18,000 lm</td><td data-label="Ratings">Wet location, IP67, IK10</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Vapor-Tight-Round.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-round">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="vapor-tight-round-food-grade.html">Vapor Tight Round Food Grade</a><span class="caption">VTRF, Industrial and vapor tight</span></th><td data-label="Output">5,000 to 25,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-30°C to +50°C. With remote driver. Integral driver: +40°C to 10,000 lm, +35°C at 15,000 lm</td><td data-label="Ratings">Wet location, IP67, IK10</td><td data-label="Buy American">See spec sheet</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Vapor-Tight-Round-Food-Grade.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-round-food-grade">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="vapor-tight-slim-linear.html">Vapor Tight Slim Linear</a><span class="caption">VTS, Industrial and vapor tight</span></th><td data-label="Output">3,500 to 5,500 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Wet location, IP67, NEMA 4X, NSF listed components</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/08/Vapor-Tight-Slim-Linear.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-slim-linear">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="vapor-tight-tube.html">Vapor Tight Tube</a><span class="caption">VTT, Industrial and vapor tight</span></th><td data-label="Output">2,000 to 8,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +40°C. 2,000 to 4,000 lm: +50°C maximum. 8,000 lm: +30°C maximum</td><td data-label="Ratings">Wet location, IP69, NEMA 4X, NSF rated enclosure</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/12/Vapor-Tight-Tube.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vapor-tight-tube">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="vesica-direct-indirect-suspended-led.html">Vesica Direct Indirect Suspended LED</a><span class="caption">VES, Surface, suspended and cove</span></th><td data-label="Output">4,000 to 20,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">Damp location</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/03/Vesica.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vesica-direct-indirect-suspended-led">IES</a> <a href="../resources.html?kind=revit&amp;product=vesica-direct-indirect-suspended-led">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="viento-area-luminaire.html">Viento Area Luminaire</a><span class="caption">VNT, Area, flood and wall</span></th><td data-label="Output">5,000 to 65,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +50°C. Largest package in each size, and 60,000 lm: +40°C maximum</td><td data-label="Ratings">Wet location, IP66</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/10/Viento-Area-Luminare-SP.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-area-luminaire">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="viento-area-site-led-luminaire-wildlife-lighting.html">Viento Area Wildlife Lighting</a><span class="caption">VNT, Area, flood and wall</span></th><td data-label="Output">4,000 to 30,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +50°C</td><td data-label="Ratings">Wet location, Wildlife, IP66</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/07/Viento-Area-site-Wildlife.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-area-site-led-luminaire-wildlife-lighting">IES</a> <a href="../resources.html?kind=revit&amp;product=viento-area-site-led-luminaire-wildlife-lighting">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="viento-flood-large.html">Viento Flood Large</a><span class="caption">VNFL, Area, flood and wall</span></th><td data-label="Output">13,200 to 37,300 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Wet location, IP66</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Viento-Flood-Large.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-flood-large">IES</a> <a href="../resources.html?kind=revit&amp;product=viento-flood-large">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="hazardous-location.html">Viento Flood Large Hazardous Location</a><span class="caption">VNFL HL, Area, flood and wall</span></th><td data-label="Output">13,200 to 37,300 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Class I, Div. 2, Wet location, IP66</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/05/Viento-Flood-Large-Hazardous-Location.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-flood-large-hazardous-location">IES</a> <a href="../resources.html?kind=revit&amp;product=viento-flood-large-hazardous-location">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="viento-flood-small.html">Viento Flood Small</a><span class="caption">VNFS, Area, flood and wall</span></th><td data-label="Output">5,781 to 12,775 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Wet location, IP66</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Viento-Flood-Small.pdf">Spec sheet</a> <a href="../resources.html?kind=revit&amp;product=viento-flood-small">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="hazardous-location.html">Viento Flood Small Hazardous Location</a><span class="caption">VNFS HL, Area, flood and wall</span></th><td data-label="Output">5,800 to 12,800 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Class I, Div. 2, Wet location, IP66</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/05/Viento-Flood-Small-Hazardous-Location.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-flood-small-hazardous-location">IES</a> <a href="../resources.html?kind=revit&amp;product=viento-flood-small-hazardous-location">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="viento-led-bollard.html">Viento LED Bollard</a><span class="caption">VLB, Area, flood and wall</span></th><td data-label="Output">500 to 2,500 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Wet location, IP66</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/12/Bollard-Outdoor-Luminare_VLB_11-20-13.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-led-bollard">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="viento-wall-pack.html">Viento Wall Pack</a><span class="caption">VNTW, Area, flood and wall</span></th><td data-label="Output">3,000 to 15,000 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +50°C</td><td data-label="Ratings">Wet location, IP66</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/Viento-Wall-Pack-Gen-2.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-wall-pack">IES</a> <a href="../resources.html?kind=revit&amp;product=viento-wall-pack">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="viento-wall-pack-led-wildlife-lighting.html">Viento Wall Pack Wildlife Lighting</a><span class="caption">VNTW, Area, flood and wall</span></th><td data-label="Output">554 to 1,325 lm</td><td data-label="Voltage">120-277V, 347-480V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Wet location, Wildlife, IP65</td><td data-label="Buy American">BAA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/08/Viento-Wall-Pack-Wildlife.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=viento-wall-pack-led-wildlife-lighting">IES</a> <a href="../resources.html?kind=revit&amp;product=viento-wall-pack-led-wildlife-lighting">Revit</a></span></td></tr>
-            <tr><th scope="row"><a href="vigor-vandal-resistant-troffer.html">VIGOR Vandal Resistant Troffer</a><span class="caption">VVRT, Recessed</span></th><td data-label="Output">2,000 to 14,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">IK10 with flat lens</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2026/09/VIGOR-Vandal-Resistant-Troffer_091526_Update.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=vigor-vandal-resistant-troffer">IES</a></span></td></tr>
-            <tr><th scope="row"><a href="vigor-vandal-resistant-wrap.html">VIGOR Vandal Resistant Wrap</a><span class="caption">VVRW, Surface, suspended and cove</span></th><td data-label="Output">4,000 to 10,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">-40°C to +40°C</td><td data-label="Ratings">Damp location, IK10</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/06/VIGOR-Vandal-Resistant-Wrap.pdf">Spec sheet</a></span></td></tr>
-            <tr><th scope="row"><a href="wash-down-luminaire.html">Wash Down Luminaire</a><span class="caption">WDL, High bay</span></th><td data-label="Output">13,000 to 27,000 lm</td><td data-label="Voltage">120-277V</td><td data-label="Ambient">See spec sheet</td><td data-label="Ratings">Wet location, IP69K, NSF Listed, splash and non-food zones</td><td data-label="Buy American">BAA, BABA</td><td data-label="Files"><span class="file-links"><a href="https://www.xtralight.com/wp-content/uploads/2025/11/Wash-Down-Luminaire.pdf">Spec sheet</a> <a href="../resources.html?kind=ies&amp;product=wash-down-luminaire">IES</a> <a href="../resources.html?kind=revit&amp;product=wash-down-luminaire">Revit</a></span></td></tr>
-          </tbody>
+          <tbody id="table-rows"></tbody>
         </table>
+        </div>
         </div>
         <p class="caption table-note">Ranges cover the whole product family, so confirm the exact configuration on the spec sheet. Ask your rep about retrofit kits for decorative outdoor fixtures and custom projects.</p>
       </section>
@@ -199,6 +619,7 @@
         <a href="../company.html#careers">Careers</a>
         <a href="https://blog.xtralight.com/">News</a>
         <a href="../warranty.html">Warranty</a>
+        <a href="https://www.xtralight.com/wp-content/uploads/2025/06/BAA-BABA-Brochure-2025-Final-2-updated-04-17-2025.pdf">BAA and BABA catalog</a>
       </nav>
     </div>
   </footer>

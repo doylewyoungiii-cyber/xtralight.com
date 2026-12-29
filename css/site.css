@@ -49,6 +49,17 @@ a:hover { color: var(--black); }
 
 /* Header and footer */
 .site-header { border-bottom: 1px solid var(--gray-light); }
+/* The compliance badge stays top center, where it is on the previous site. */
+.top-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 8px max(var(--gutter), calc(50% - 640px + var(--gutter))); border-bottom: 1px solid var(--gray-light); }
+.top-bar .tagline { margin: 0; }
+.compliance { display: block; }
+.compliance img { display: block; width: 162px; height: 47px; }
+.top-phone { justify-self: end; color: var(--black); font-weight: 700; text-decoration: none; }
+.top-phone:hover { color: var(--blue-text); }
+@media (max-width: 860px) {
+  .top-bar { grid-template-columns: 1fr; justify-items: center; padding-block: 6px; }
+  .top-bar .tagline, .top-phone { display: none; }
+}
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-block: 16px 12px; }
 .logo { display: block; width: 190px; height: auto; }
 .main-nav { display: flex; flex-wrap: wrap; flex: 1 1 560px; gap: 0 24px; font-size: 15px; font-weight: 600; }
@@ -80,6 +91,7 @@ a:hover { color: var(--black); }
 .tagline span { color: var(--blue-text); }
 .site-footer address { flex: 0 1 220px; font-style: normal; }
 .footer-nav { display: flex; flex-direction: column; flex: 0 1 180px; }
+.filter-note { grid-column: 1 / -1; }
 
 /* Label and value rows, used for all specifications */
 .specs { font-size: 15px; }

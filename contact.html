@@ -57,6 +57,7 @@
             <div class="choices">
               <label><input type="radio" name="type" value="layout" checked><span>Photometric layout</span></label>
               <label><input type="radio" name="type" value="quote"><span>Quote</span></label>
+              <label><input type="radio" name="type" value="retrofit"><span>Custom retrofit</span></label>
               <label><input type="radio" name="type" value="sample"><span>Sample</span></label>
             </div>
           </fieldset>
@@ -124,6 +125,21 @@
             </div>
           </div>
           </div>
+          <div data-for="retrofit">
+          <div class="pair">
+            <div>
+              <label for="existing">Existing fixture</label>
+              <input class="field" id="existing" name="existing" type="text" aria-describedby="existing-hint"><span class="hint" id="existing-hint">Manufacturer and model, if you know them</span>
+            </div>
+            <div>
+              <label for="count">How many</label>
+              <input class="field" id="count" name="count" type="text" inputmode="numeric">
+            </div>
+          </div>
+          <label for="fixture-photos">Photos of the fixture</label>
+          <input id="fixture-photos" name="fixture-photos" type="file" multiple accept=".jpg,.jpeg,.png,.heic,.pdf">
+          <span class="hint">The outside, the inside and the label.</span>
+          </div>
           <div data-for="sample">
             <label for="address">Ship the sample to</label>
             <textarea id="address" name="address" autocomplete="street-address"></textarea>
@@ -165,6 +181,7 @@
         <a href="company.html#careers">Careers</a>
         <a href="https://blog.xtralight.com/">News</a>
         <a href="warranty.html">Warranty</a>
+        <a href="custom-retrofits.html">Custom retrofits</a>
         <a href="https://www.xtralight.com/wp-content/uploads/2025/06/BAA-BABA-Brochure-2025-Final-2-updated-04-17-2025.pdf">BAA and BABA catalog</a>
       </nav>
     </div>
